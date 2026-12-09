@@ -38,6 +38,18 @@ A palette switcher sits at the bottom left: lime, cobalt, ember, violet, mint an
 
 Once a palette is chosen, set it as the default and delete the switcher (search `index.html` for `PALETTES` and `class="palette"`).
 
+## Graphics load
+
+The particle stream picks its quality from the visitor's machine:
+
+- **Full**: dedicated graphics cards and Apple Silicon.
+- **Light**: fewer particles and a half-resolution glow. Used on built-in Intel and AMD graphics, phones, tablets and any window under 900 px wide. A full-quality stream that can't hold about 40 fps also drops to light on its own.
+- **Still**: one frame, redrawn only while scrolling. Used when the browser has no graphics acceleration.
+
+Every never-ending animation runs on one shared beat: up to 60–72 fps while someone uses the page, and about 30 fps after 5 seconds without input. These are the stream, the funnel's live packets, the looping cards and the breathing dot. Scrolling and cursor effects always run at full speed.
+
+To compare modes on one machine, add `?gfx=full`, `?gfx=low` or `?gfx=still` to the URL.
+
 ## Replace before launch
 
 - [ ] **Name and logo**: "Studio" is a placeholder everywhere (title, nav, footer, and the `name` in the JSON-LD in `<head>`). The logo is one SVG `<symbol id="glyph">`, so swapping it updates every copy.

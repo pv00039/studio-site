@@ -415,6 +415,8 @@ html.js:not(.rm) .breath .halo{animation:breath-halo 1.8s linear infinite}
 .hf-flash{position:absolute;width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);opacity:0}
 .hf-label{position:absolute;border-radius:6px;border:1px solid rgba(255,255,255,.1);background:rgba(22,23,26,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--foreground-muted);box-shadow:0 .5rem 1.375rem -.25rem rgba(0,0,0,.5)}
 .hf-label{padding:.1875rem .4375rem}
+/* light graphics: no frosted boxes stacked inside the frosted window — every redraw re-blurs each one */
+html[data-gfx="low"] .hf-node,html[data-gfx="low"] .hf-label{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(22,23,26,.86)}
 .hf-packet{position:absolute;left:0;top:0;width:.75rem;height:.75rem;margin:-.375rem 0 0 -.375rem;border-radius:50%;background:rgb(var(--accent-rgb) / .28);opacity:0;will-change:transform}
 .hf-packet::after{content:"";position:absolute;inset:.21875rem;border-radius:50%;background:var(--accent)}
 .hf-packet.grey{width:.625rem;height:.625rem;margin:-.3125rem 0 0 -.3125rem;background:rgba(155,160,166,.22)}
@@ -1689,10 +1691,12 @@ const STEP = 70;
 
 let lenis = null;
 const subs = new Set();
-let rafId = 0;
+let rafId = 0, ambientDue = false, lastAmbient = -1e9;
 function loop(now) {
   rafId = 0;
   if (lenis) lenis.raf(now);            // scroll first, so everything reads this frame's position
+  ambientDue = now - lastAmbient >= ambientGap(now) - 1;   // one shared beat for every ambient loop
+  if (ambientDue) lastAmbient = now;
   for (const s of subs) {
     if (s.gap && now - s.last < s.gap) continue;
     s.last = now; s.fn(now);
@@ -1705,6 +1709,18 @@ function onFrame(fn, gap = 0) {
   if (!rafId) rafId = requestAnimationFrame(loop);
   return () => subs.delete(s);
 }
+/* ambient pacing — loops that never finish on their own (the stream, the live funnel, looping cards, the
+   breathing dot) all draw on one shared beat: at most ~60–72 fps while someone is using the page and ~30 fps
+   once it has been left alone. Sharing the beat matters as much as the rate — every redraw also re-blurs each
+   frosted panel on screen. Anything tied to scrolling or the cursor stays on every frame. */
+const FRAME_GAP = { active: 12.5, touch: 20, calm: 29 }, CALM_AFTER = 5000;
+let lastInput = performance.now();
+const poke = () => { lastInput = performance.now(); };
+for (const ev of ['pointermove', 'pointerdown', 'wheel', 'keydown', 'touchstart']) addEventListener(ev, poke, { passive: true });
+on('release', poke);   // the stream's reveal always plays at the full rate
+const isCalm = now => now - lastInput > CALM_AFTER;
+const ambientGap = now => isCalm(now) ? FRAME_GAP.calm : COARSE.matches ? FRAME_GAP.touch : FRAME_GAP.active;
+function onAmbient(fn) { return onFrame(now => { if (ambientDue) fn(now); }); }
 
 class Spring {
   constructor(value = 0, config = SPRING, onChange = null) {
@@ -1726,7 +1742,7 @@ class Spring {
     this.from = this.pos; this.to = to;
     this.timed = o.duration ? { t0: performance.now(), d: o.duration, e: o.easing || ease.linear, from: this.pos } : null;
     if (!this.timed && this.pos === to && Math.abs(this.vel) < 1e-9) { this._rest(); return; }
-    if (!this.unsub) { this.last = performance.now(); this.unsub = onFrame(n => this._step(n)); }
+    if (!this.unsub) { this.last = performance.now(); this.unsub = onFrame(n => { if (ambientDue || (lenis && lenis.isScrolling)) this._step(n); }); }   // shared beat; every frame while the page scrolls
   }
   _step(now) {
     const dt = Math.min(64, Math.max(0, now - this.last)); this.last = now;
@@ -1766,7 +1782,7 @@ function clock(fn) { const t0 = performance.now(); return onFrame(now => fn(now 
    ===================================================================== */
 const scrollSubs = new Set();
 const sY = () => lenis ? lenis.scroll : scrollY;
-function emitScroll() { const y = sY(); for (const f of scrollSubs) f(y); checkBottom(); }
+function emitScroll() { const y = sY(); poke(); for (const f of scrollSubs) f(y); checkBottom(); }
 addEventListener('scroll', () => { if (!lenis) emitScroll(); }, { passive: true });
 async function initLenis() {
   if (RM) return;
@@ -2010,7 +2026,7 @@ const CONFIG = {
 const SAMPLES = 2048, SEGMENTS = 1400;
 const CAM_Z = 6, FOV = 35, DAMP = 3.2;
 const REVEALED = 1e7, STILL_MS = 24000;
-const DPR = { full: 1.35, low: 1.2 }, BLOOM_SCALE = { full: 1, low: 0.5 };
+const DPR = { full: 1.35, low: 1.2, still: 1 }, BLOOM_SCALE = { full: 1, low: 0.5 };
 const HALF_H = CAM_Z * Math.tan(((FOV / 2) * Math.PI) / 180);
 
 /* waypoints, anchored to this page's blocks (x: share of the column, y: share of the block) */
@@ -2214,6 +2230,15 @@ async function initStream() {
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' }); }
   catch (e) { console.warn('[stream] no WebGL', e); canvas.remove(); return; }
   renderer.setClearColor(0x000000, 1);
+
+  /* graphics budget — built-in (integrated) GPUs get the light stream, software GL gets a still frame.
+     ?gfx=full | low | still overrides the guess, for comparing on one machine. */
+  const gpuName = (() => { try { const gl = renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); return String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || ''); } catch (e) { return ''; } })();
+  const ASK = new URLSearchParams(location.search).get('gfx');
+  const SOFT = ASK ? ASK === 'still' : /swiftshader|llvmpipe|softpipe|basic render|software/i.test(gpuName);
+  const BUILT_IN = (/intel/i.test(gpuName) && !/arc\(tm\) [ab]\d/i.test(gpuName)) || /radeon\(tm\)( vega \d+)? graphics|radeon \d{3}m|vega \d+ graphics|mali|adreno|powervr|videocore/i.test(gpuName);
+  const STILL = RM || SOFT;
+  let weak = ASK ? ASK !== 'full' : SOFT || BUILT_IN;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 60);
   camera.position.set(0, 0, CAM_Z);
@@ -2300,7 +2325,7 @@ async function initStream() {
   /* tiering, sizing */
   const main = $('main');
   let tier = '', W = 0, H = 0, unit = 1, dpr = 1;
-  const pickTier = () => (COARSE.matches || innerWidth <= 900) ? 'low' : 'full';
+  const pickTier = () => (weak || COARSE.matches || innerWidth <= 900) ? 'low' : 'full';
   const retune = t => {
     pg.setDrawRange(0, Math.floor(NP * (t === 'low' ? CONFIG.lowShare : 1)));
     lg.setDrawRange(0, Math.ceil(NS * (t === 'low' ? .6 : 1)) * SEGMENTS * 2);
@@ -2308,9 +2333,9 @@ async function initStream() {
   const resize = (force = false) => {
     const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight, t = pickTier();
     if (!force && w === W && h === H && t === tier) return false;
-    if (t !== tier) retune(t);
+    if (t !== tier) { retune(t); root.dataset.gfx = t; }
     W = w; H = h; tier = t;
-    dpr = Math.min(devicePixelRatio || 1, DPR[tier]);
+    dpr = Math.min(devicePixelRatio || 1, SOFT ? DPR.still : DPR[tier]);
     renderer.setPixelRatio(dpr); composer.setPixelRatio(dpr);
     renderer.setSize(w, h, false); composer.setSize(w, h);
     if (tier === 'low') bloom.setSize(Math.ceil(w * dpr * BLOOM_SCALE.low), Math.ceil(h * dpr * BLOOM_SCALE.low));
@@ -2391,17 +2416,37 @@ async function initStream() {
   } catch (e) { /* older drivers: compile on first frame instead */ }
   render(performance.now());
 
+  /* pacing — capped near 60 fps while someone is using the page, ~30 fps once it has been left alone,
+     and a full-quality stream that can't hold ~40 fps steps down to the light one for good */
+  let lastDraw = -1e9, win0 = -1, winN = 0, strikes = 0;
+  const watch = now => {
+    if (tier !== 'full' || ASK) return;
+    if (win0 < 0 || now - lastDraw > 250) { win0 = now; winN = 0; return; }   // fresh window after any pause
+    winN++;
+    if (now - win0 < 2000) return;
+    const avg = (now - win0) / winN; win0 = now; winN = 0;
+    if (avg <= 25) { strikes = 0; return; }
+    if (++strikes >= 2) { weak = true; resize(true); }
+  };
+  const tick = now => {
+    if (!ambientDue && !(lenis && lenis.isScrolling && !COARSE.matches)) return;   // every frame while the page scrolls, so the stream never lags the content
+    const revealed = revealStart >= 0 && now - revealStart > CONFIG.revealMs + 500;
+    if (revealed && !isCalm(now)) watch(now); else win0 = -1;
+    lastDraw = now;
+    render(now);
+  };
+
   /* life cycle */
   let un = null;
-  const running = () => !RM && released && !document.hidden && !root.hasAttribute('data-preload-closing');
+  const running = () => !STILL && released && !document.hidden && !root.hasAttribute('data-preload-closing');
   const sync = () => {
-    if (running() && !un) un = onFrame(render, COARSE.matches ? 20 : 0);
-    else if (!running() && un) { un(); un = null; lastTime = -1; }
+    if (running() && !un) un = onFrame(tick);
+    else if (!running() && un) { un(); un = null; lastTime = -1; win0 = -1; }
   };
   document.addEventListener('visibilitychange', sync);
   on('release', sync);
-  scrollSubs.add(y => { setScroll(y); if (RM) render(STILL_MS); });
-  const relayout = () => { const changed = resize(); bake(); if (RM) render(STILL_MS); return changed; };
+  scrollSubs.add(y => { setScroll(y); if (STILL) render(STILL_MS); });
+  const relayout = () => { const changed = resize(); bake(); if (STILL) render(STILL_MS); return changed; };
   let rt = 0; const queue = () => { clearTimeout(rt); rt = setTimeout(relayout, 120); };
   new ResizeObserver(queue).observe(main);
   addEventListener('resize', queue);
@@ -2411,10 +2456,11 @@ async function initStream() {
   addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !FINE.matches) return; pointer.set((e.clientX / innerWidth) * 2 - 1, -((e.clientY / innerHeight) * 2 - 1)); }, { passive: true });
 
   stream = {
-    reveal(now = performance.now(), instant = false) { revealStart = instant ? now - CONFIG.revealMs : now; },
-    setColors() { setColors(); if (RM) render(STILL_MS); },
+    reveal(now = performance.now(), instant = false) { revealStart = STILL ? STILL_MS - CONFIG.revealMs : instant ? now - CONFIG.revealMs : now; },
+    setColors() { setColors(); if (STILL) render(STILL_MS); },
   };
-  if (RM) { stream.reveal(STILL_MS, true); render(STILL_MS); }
+  window.__streamInfo = () => ({ gpu: gpuName, tier, dpr, still: STILL, calm: isCalm(performance.now()) });
+  if (STILL) { stream.reveal(STILL_MS, true); render(STILL_MS); }
   sync();
   emit('stream-ready');
 }
@@ -2833,7 +2879,7 @@ function initHero() {
   const startLive = () => {
     if (liveUn) return;
     const tStart = performance.now(); let lastK = -1, fl = [0, 0, 0];
-    liveUn = onFrame(now => {
+    liveUn = onAmbient(now => {
       const t = now - tStart, k = Math.floor(t / 1920), u = (t - k * 1920) / 720;
       if (k !== lastK) { lastK = k; fl = [0, 0, 0]; }
       const grey = k % 3 === 2, route = R[grey ? 1 : 0], pk = els.packets[grey ? 1 : 0];
@@ -2901,6 +2947,22 @@ function initHero() {
 }
 
 /* founders: a small tilt and sheen under the mouse */
+/* the hero chip's breathing dot — its CSS loop is paused and stepped on the shared ambient beat,
+   so it never asks the browser for a redraw of its own */
+function initBreath() {
+  const dot = $('.breath');
+  if (RM || !dot) return;
+  const anims = $$('i', dot).flatMap(i => i.getAnimations());
+  if (!anims.length) return;
+  anims.forEach(a => a.pause());
+  let un = null;
+  const run = seen => {
+    if (seen && !un) un = onAmbient(now => anims.forEach(a => { a.currentTime = now % 1800; }));
+    else if (!seen && un) { un(); un = null; }
+  };
+  new IntersectionObserver(es => { for (const e of es) run(e.isIntersecting); }).observe(dot);
+}
+
 function initFounders() {
   const box = $('.hero-team'); if (!box || RM || !FINE.matches) return;
   $$('.fd', box).forEach(m => {
@@ -2957,7 +3019,7 @@ function traceCard(card) {
   return {
     playMs: 2072,
     play(tl) {
-      if (!crawl && pRect) { const t0 = performance.now(); crawl = onFrame(n => { pRect.style.strokeDashoffset = (-((n - t0) / 1120 * 7) % 7).toFixed(3); }); }
+      if (!crawl && pRect) { const t0 = performance.now(); crawl = onAmbient(n => { pRect.style.strokeDashoffset = (-((n - t0) / 1120 * 7) % 7).toFixed(3); }); }
       sS.forEach((s, i) => s.start(1, { delay: AT[i] })); cS.forEach((s, i) => s.start(1, { delay: AT[i] + 240 }));
       heads.forEach(h => tl.at(h.at, () => h.t.type()));
     },
@@ -3205,7 +3267,7 @@ function initProcess() {
   const card = hub.closest('.pr-card');
   if (!RM) {
     let un = null, lastN = 0;
-    armer(card, () => { T = 0; lastN = performance.now(); un = onFrame(n => { T += Math.min(100, n - lastN); lastN = n; draw(T); }); },
+    armer(card, () => { T = 0; lastN = performance.now(); un = onAmbient(n => { T += Math.min(100, n - lastN); lastN = n; draw(T); }); },
       () => { un && un(); un = null; T = 0; draw(0); });
   }
 
@@ -3308,7 +3370,7 @@ function initResults() {
       clearTimeout(timer);
       timer = setTimeout(() => {
         t0 = performance.now();
-        un = onFrame(n => { const total = PLAY + HOLD + OUT + GAP; let t = n - t0; if (t >= total) { t0 = n; t = 0; } frameAt(t); });
+        un = onAmbient(n => { const total = PLAY + HOLD + OUT + GAP; let t = n - t0; if (t >= total) { t0 = n; t = 0; } frameAt(t); });
       }, first ? idx * 112 : 0);
       first = false;
     }, () => { clearTimeout(timer); un && un(); un = null; render(0, 1); });
@@ -3502,6 +3564,7 @@ safe('scrollblur', initScrollBlur);
 safe('logo-open', initLogoOpen);
 safe('hero', initHero);
 safe('founders', initFounders);
+safe('breath', initBreath);
 safe('work', initWork);
 safe('services', initServices);
 safe('statement', initStatement);
