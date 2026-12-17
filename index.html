@@ -40,7 +40,12 @@ document.addEventListener("DOMContentLoaded",function(){setTimeout(bail,2500)});
     "jobTitle": "Founder, UI consultant and app builder",
     "alumniOf": {
      "@type": "CollegeOrUniversity",
-     "name": "Surrey Business School, University of Surrey"
+     "name": "Surrey Business School, University of Surrey",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Guildford",
+      "addressCountry": "GB"
+     }
     },
     "knowsAbout": [
      "Web design",
@@ -1129,6 +1134,8 @@ html[data-profile] .cursor{visibility:hidden}
 .pf-facts li{display:flex;align-items:center;gap:.75rem;font-size:.875rem;line-height:1.25rem}
 .pf-facts b{display:block;font-weight:500;color:#fff}
 .pf-facts small{display:block;font-size:.75rem;line-height:1rem;color:var(--foreground-dim)}
+.pf-sheet .pf-where{display:flex;align-items:center;gap:.375rem}
+.flag{flex:none;display:block;width:1.125rem;height:.5625rem;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
 .pf-logo{flex:none;width:2.25rem;height:2.25rem;border-radius:.625rem;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--accent)}
 .pf-logo svg{width:1.125rem;height:1.125rem}
 .pf-text{padding-top:1.25rem;min-width:0}
@@ -1845,7 +1852,7 @@ html:not(.js) .ap-bar{scale:1}
         <div class="pf-avatar"><img src="assets/profile/paul.webp" alt="Paul V." width="360" height="360" loading="lazy"><i title="Taking new projects"></i></div>
         <ul class="pf-facts">
           <li><span class="pf-logo"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#glyph"/></svg></span><span><b>Studio</b><small>Founder</small></span></li>
-          <li><span class="pf-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9zm4 2.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.8M22 9v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Surrey Business School</b><small>Graduate</small></span></li>
+          <li><span class="pf-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9zm4 2.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.8M22 9v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Surrey Business School</b><small class="pf-where"><img class="flag" src="assets/profile/flag-uk.svg" alt="" width="18" height="9">United Kingdom</small></span></li>
         </ul>
       </div>
       <div class="pf-text">
@@ -1952,7 +1959,7 @@ html:not(.js) .ap-bar{scale:1}
       </div>
       <p class="pf-body">As a Surrey Business School graduate, I treat your website as a sales tool: every page starts with who your customers are and the one step they should take next. Graphic and web design is my passion, and UI consulting and app building are what I do every day. When you hire Studio, you work with me directly, from the first call to launch day.</p>
       <ul class="pf-high">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9zm4 2.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Surrey Business School</b><small>Graduate, business first</small></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9zm4 2.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Surrey Business School</b><small class="pf-where"><img class="flag" src="assets/profile/flag-uk.svg" alt="" width="18" height="9">United Kingdom · graduate, business first</small></span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zm10-13l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Graphic &amp; web design</b><small>My passion</small></span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 9v10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>UI consultant</b><small>Screens people get at a glance</small></span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.7 4.6 3.4 7.3 8 8-4.6.7-7.3 3.4-8 8-.7-4.6-3.4-7.3-8-8 4.6-.7 7.3-3.4 8-8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>App builder</b><small>AI apps with Google Gemini</small></span></li>
