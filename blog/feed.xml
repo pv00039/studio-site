@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Studio blog</title>
+  <link>https://pv00039.github.io/studio-site/blog/</link>
+  <description>Straight answers on website costs, platforms, timelines and conversion, from a two-person web design studio working with businesses across the US.</description>
+  <language>en-us</language>
+  <atom:link href="https://pv00039.github.io/studio-site/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <lastBuildDate>Thu, 17 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <item>
+    <title>How much does a small business website cost?</title>
+    <link>https://pv00039.github.io/studio-site/blog/how-much-does-a-small-business-website-cost/</link>
+    <guid isPermaLink="true">https://pv00039.github.io/studio-site/blog/how-much-does-a-small-business-website-cost/</guid>
+    <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+    <description>What a small business website costs in the US, what pushes the price up, the running costs to budget for, and how to compare quotes with confidence.</description>
+  </item>
+</channel>
+</rss>

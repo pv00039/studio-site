@@ -18,9 +18,11 @@ The design is based on the [getlayers.ai](https://getlayers.ai/templates) "Relay
 8. **Footer** with a free video-audit form
 9. **SEO copy** for US search: services, industries, how pricing works and a 10-question FAQ, plus matching structured data (JSON-LD) in `<head>`
 
+The **blog** lives at `/blog/`. Each article is its own fast, static page, with no 3D background and no animation.
+
 ## Run it locally
 
-It's one HTML file with no build step. Serve the folder with any static server, for example:
+The main page is one HTML file with no build step. Serve the folder with any static server, for example:
 
 ```
 python -m http.server 5178
@@ -50,6 +52,29 @@ Every never-ending animation runs on one shared beat: up to 60–72 fps while so
 
 To compare modes on one machine, add `?gfx=full`, `?gfx=low` or `?gfx=still` to the URL.
 
+## Writing for the blog
+
+Articles are Markdown text files in `blog/posts/`. A small script turns them into web pages; it needs Node.js and nothing else.
+
+1. Copy `blog/posts/_template.md` to a new file. The file name becomes the address: `shopify-vs-wordpress.md` is published at `/blog/shopify-vs-wordpress/`.
+2. Fill in the top block (title, description, date, author, tags) and write the article underneath. The template shows every format: headings, lists, tables, quotes, images and links.
+3. Remove `draft: true` when it's ready, then build:
+
+   ```
+   node blog/build.mjs
+   ```
+
+4. Check it locally, then commit and push. The build also refreshes the blog list, the RSS feed (`blog/feed.xml`), `sitemap.xml` and `robots.txt`.
+
+Notes:
+
+- **Images** go in `blog/images/`; write them as `images/name.jpg`.
+- **Links to the main page** start with a slash: `/#pricing`. Links to another article use its address: `other-article/`.
+- **Colours and fonts** come from `index.html`. After changing the palette there, run the build again so the blog matches.
+- **Warnings:** the build warns when a title is too long for Google, a description is too short or too long, or an author isn't listed.
+- **Renamed or deleted articles:** the build removes their old pages.
+- **Authors** are set in `AUTHORS` at the top of `blog/build.mjs`, with their photos.
+
 ## Replace before launch
 
 - [ ] **Name and logo**: "Studio" is a placeholder everywhere (title, nav, footer, and the `name` in the JSON-LD in `<head>`). The logo is one SVG `<symbol id="glyph">`, so swapping it updates every copy.
@@ -60,4 +85,6 @@ To compare modes on one machine, add `?gfx=full`, `?gfx=low` or `?gfx=still` to 
 - [ ] **"booking february / 2 slots left"** in the hero and nav.
 - [ ] **Audit form**: it only shows "Sent" and does not send anything yet. Connect it to a form backend or email tool.
 - [ ] **Social and legal links** in the footer, and "Your City" in the legal line.
-- [ ] **Search engines**: remove the `<meta name="robots" content="noindex, nofollow">` line once the content is real. Until then, Google won't index the page or its SEO copy.
+- [ ] **Search engines**: remove the `<meta name="robots" content="noindex, nofollow">` line once the content is real. Until then, Google won't index the page or its SEO copy. For the blog, set `INDEXABLE = true` in `blog/build.mjs` and rebuild.
+- [ ] **Own domain**: when the site moves off `pv00039.github.io/studio-site`, change `SITE_URL` in `blog/build.mjs` and rebuild, so the sitemap, feed and article addresses point to the new domain. `robots.txt` only works at the root of a domain, so it starts working then. Add the domain to Google Search Console and submit `sitemap.xml`.
+- [ ] **First article**: `blog/posts/how-much-does-a-small-business-website-cost.md` quotes your three plans and the "reply within 24 hours" promise. Update it if the plans change.

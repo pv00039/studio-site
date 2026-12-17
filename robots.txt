@@ -1,0 +1,5 @@
+# Search engines only read this file at the root of a domain, so it starts working once the site has its own domain.
+User-agent: *
+Allow: /
+
+Sitemap: https://pv00039.github.io/studio-site/sitemap.xml

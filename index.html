@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded",function(){setTimeout(bail,2500)});
 <meta property="og:title" content="Conversion-Focused Web Design for US Businesses">
 <meta property="og:description" content="Custom websites, landing pages and Shopify stores for US businesses, designed to turn visitors into booked calls. Fixed prices from $1,400, launched in weeks.">
 <meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="Studio blog" href="blog/feed.xml">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1019,6 +1020,10 @@ html.rm .lo-mark{display:none}
 .seo-split li::before{content:"";position:absolute;left:0;top:.5625rem;width:.3125rem;height:.3125rem;border-radius:50%;background:var(--accent)}
 .seo-split p{margin-top:.875rem}
 .seo-faq{margin-top:3.5rem}
+.seo-more{margin-top:1.5rem}
+.seo-more a{display:inline-flex;align-items:center;gap:.375rem;font-weight:500;color:var(--accent)}
+.seo-more svg{width:.875rem;height:.875rem}
+.seo-more a:hover{color:var(--accent-soft)}
 .seo-faq h2{margin-top:0}
 .seo-faq-list{margin-top:1.25rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.5rem;align-items:start}
 .seo-faq details{border-top:1px solid rgba(255,255,255,.08)}
@@ -1106,7 +1111,7 @@ html:not(.js) .ap-bar{scale:1}
   <div class="nav-row">
     <a class="brand" href="#top" aria-label="Studio, back to top"><span class="tile tile-accent"><svg viewBox="0 0 28 28"><use href="#glyph"/></svg></span><span class="wordmark">Studio</span></a>
     <nav class="nav-links" aria-label="Primary"><ul>
-      <li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#pricing">Pricing</a></li>
+      <li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#pricing">Pricing</a></li><li><a href="blog/">Blog</a></li>
     </ul></nav>
     <div class="nav-actions">
       <p class="status-pill mono"><span class="breath" aria-hidden="true"><i class="halo"></i><i class="dot"></i></span>booking february</p>
@@ -1115,10 +1120,11 @@ html:not(.js) .ap-bar{scale:1}
     </div>
     <nav class="menu-card" id="menu" aria-label="Primary">
       <ul>
-        <li><a href="#work"><span class="menu-tile mono">WK</span><span><b>Work</b><small>Five launches and what they did</small></span></a></li>
+        <li><a href="#work"><span class="menu-tile mono">WK</span><span><b>Work</b><small>Three launches and what they did</small></span></a></li>
         <li><a href="#services"><span class="menu-tile mono">SV</span><span><b>Services</b><small>Strategy, design, motion, build</small></span></a></li>
         <li><a href="#process"><span class="menu-tile mono">PR</span><span><b>Process</b><small>Six weeks, start to launch</small></span></a></li>
         <li><a href="#pricing"><span class="menu-tile mono">$</span><span><b>Pricing</b><small>Fixed prices, no surprises</small></span></a></li>
+        <li><a href="blog/"><span class="menu-tile mono">BL</span><span><b>Blog</b><small>Costs, platforms, what converts</small></span></a></li>
       </ul>
     </nav>
   </div>
@@ -1604,6 +1610,7 @@ html:not(.js) .ap-bar{scale:1}
           <details><summary>What happens after my website launches?</summary><p>We stay on hand for tweaks and fixes after launch. After that you can keep us on for new landing pages, design updates and conversion testing, or run the site yourself. Either way, you own everything.</p></details>
           <details><summary>Can you redesign my existing website?</summary><p>Yes. We start with a free video audit of your current site, keep the pages and content that already perform, and redesign the rest. Redirects and analytics are handled so the switch is seamless for your visitors and for Google.</p></details>
         </div>
+        <p class="seo-more"><a href="blog/">More answers on our blog<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#arrow"/></svg></a></p>
       </div>
       <div class="seo-cta">
         <p>Ready for a website that books calls?</p>
@@ -1621,7 +1628,7 @@ html:not(.js) .ap-bar{scale:1}
       <nav class="ft-cols" aria-label="Footer">
         <div class="ft-col" data-ftcue="brise:100"><span class="mono dim">work</span><ul><li><a href="#work">Selected work</a></li><li><a href="#results">Results</a></li><li><a href="#services">Services</a></li></ul></div>
         <div class="ft-col" data-ftcue="brise:150"><span class="mono dim">studio</span><ul><li><a href="#founders">About us</a></li><li><a href="#process">Process</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#contact">Contact</a></li></ul></div>
-        <div class="ft-col" data-ftcue="brise:200"><span class="mono dim">resources</span><ul><li><a href="#contact">Free audit</a></li><li><a href="#journal">Journal</a></li><li><a href="#newsletter">Newsletter</a></li></ul></div>
+        <div class="ft-col" data-ftcue="brise:200"><span class="mono dim">resources</span><ul><li><a href="#contact">Free audit</a></li><li><a href="blog/">Blog</a></li><li><a href="#newsletter">Newsletter</a></li></ul></div>
         <div class="ft-col" data-ftcue="brise:250"><span class="mono dim">legal</span><ul><li><a href="#privacy">Privacy</a></li><li><a href="#terms">Terms</a></li><li><a href="#cookies">Cookies</a></li></ul></div>
       </nav>
     </div>
@@ -1801,6 +1808,16 @@ function scrollToTarget(el) {
   if (!el) return;
   if (lenis) lenis.scrollTo(el === root ? 0 : el, { offset: el === root ? 0 : -navOffset(), duration: 1.4 });
   else window.scrollTo({ top: el === root ? 0 : el.getBoundingClientRect().top + scrollY - navOffset(), behavior: RM ? 'auto' : 'smooth' });
+}
+/* arriving with #section in the address (links from the blog): the browser jumps while the preloader still
+   holds the page 200vh lower, so land on the section again the moment the page is back in place */
+{
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (id && id !== 'top') on('fold', () => requestAnimationFrame(() => {
+    const el = document.getElementById(id); if (!el) return;
+    if (lenis) lenis.scrollTo(el, { offset: -navOffset(), immediate: true, force: true });
+    else window.scrollTo(0, el.getBoundingClientRect().top + scrollY - navOffset());
+  }));
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
