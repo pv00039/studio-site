@@ -35,14 +35,55 @@ document.addEventListener("DOMContentLoaded",function(){setTimeout(bail,2500)});
    "priceRange": "$1,400 - $8,000",
    "founder": {
     "@type": "Person",
+    "@id": "#paul",
     "name": "Paul V.",
-    "jobTitle": "Founder"
+    "jobTitle": "Founder, UI consultant and app builder",
+    "alumniOf": {
+     "@type": "CollegeOrUniversity",
+     "name": "Surrey Business School, University of Surrey"
+    },
+    "knowsAbout": [
+     "Web design",
+     "Graphic design",
+     "UI design",
+     "App development"
+        ],
+    "hasCredential": [
+     {
+      "@type": "EducationalOccupationalCredential",
+      "name": "AI for App Building",
+      "credentialCategory": "Course certificate",
+      "recognizedBy": {
+       "@type": "Organization",
+       "name": "Google"
+      },
+      "url": "https://www.coursera.org/account/accomplishments/verify/32TV5HC4LUC0"
+     },
+     {
+      "@type": "EducationalOccupationalCredential",
+      "name": "AI for Writing and Communicating",
+      "credentialCategory": "Course certificate",
+      "recognizedBy": {
+       "@type": "Organization",
+       "name": "Google"
+      },
+      "url": "https://www.coursera.org/account/accomplishments/verify/CYE4AXBMLENS"
+     },
+     {
+      "@type": "EducationalOccupationalCredential",
+      "name": "AI for Research and Insights",
+      "credentialCategory": "Course certificate",
+      "recognizedBy": {
+       "@type": "Organization",
+       "name": "Google"
+      },
+      "url": "https://www.coursera.org/account/accomplishments/verify/NRRDAF0S1U44"
+     }
+    ]
    },
    "employee": [
     {
-     "@type": "Person",
-     "name": "Paul V.",
-     "jobTitle": "Founder"
+     "@id": "#paul"
     },
     {
      "@type": "Person",
@@ -1056,6 +1097,154 @@ html.rm .lo-mark{display:none}
   .seo-cta .btn{width:100%}
 }
 
+/* ===================== Paul's profile (opens from his photo, or any link to #paul) ===================== */
+/* the whole dialog is the dimmed backdrop and scrolls; the sheet sits inside it. While it is open the page
+   underneath stops: Lenis, the stream and every ambient loop (see ambientHold) */
+html[data-profile]{overflow:hidden;scrollbar-gutter:stable}
+html[data-profile] .cursor{visibility:hidden}
+.profile{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:3rem 1.5rem 4rem;border:0;background:rgba(0,0,0,0);color:var(--foreground);overflow-y:auto;overscroll-behavior:contain;transition:background-color .35s ease}
+.profile::backdrop{background:transparent}
+.profile.in{background:rgba(0,0,0,.8)}
+.pf-sheet{position:relative;width:min(60rem,100%);margin:0 auto;border-radius:1.75rem;background:#0b0c0e;border:1px solid rgba(255,255,255,.09);box-shadow:0 2.5rem 6rem -1.5rem rgba(0,0,0,.9);overflow:clip;
+  opacity:0;transform:translateY(2.5rem) scale(.985);transition:opacity .35s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+.profile.in .pf-sheet{opacity:1;transform:none}
+.pf-sheet:focus{outline:none}
+.pf-close{position:absolute;right:1rem;top:1rem;z-index:5;width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.45);color:#fff;cursor:pointer;transition:background-color .2s,border-color .2s}
+.pf-close:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+.pf-close svg{width:1rem;height:1rem}
+/* cover + intro, LinkedIn-style: banner, round photo over its edge, the pitch beside it */
+.pf-cover{position:relative;height:7.5rem;overflow:clip;background:
+  radial-gradient(60% 140% at 85% 0%,rgb(var(--accent-rgb) / .38),transparent 70%),
+  radial-gradient(50% 120% at 10% 100%,rgb(var(--alt-rgb) / .22),transparent 70%),
+  linear-gradient(180deg,#15171a,#0b0c0e)}
+.pf-cover::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.2px) 0 0/.875rem .875rem;-webkit-mask:linear-gradient(90deg,transparent,#000 60%);mask:linear-gradient(90deg,transparent,#000 60%)}
+.pf-cover span{position:absolute;left:2.5rem;top:1.5rem;color:rgba(255,255,255,.6)}
+.pf-cover svg{position:absolute;right:4.5rem;bottom:-3rem;width:10rem;height:10rem;color:rgb(var(--accent-rgb) / .14)}
+.pf-intro{position:relative;display:grid;grid-template-columns:12rem 1fr;gap:2.5rem;padding:0 2.5rem 2rem}
+.pf-side{margin-top:-5rem;display:flex;flex-direction:column;gap:1.25rem}
+.pf-avatar{position:relative;width:10rem;height:10rem;border-radius:50%;padding:.3125rem;background:conic-gradient(from 210deg,var(--accent),rgb(var(--accent-rgb) / .15) 45%,var(--accent) 80%,rgb(var(--accent-rgb) / .4));box-shadow:0 1.25rem 2.5rem -.75rem rgba(0,0,0,.9)}
+.pf-avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:.25rem solid #0b0c0e}
+.pf-avatar i{position:absolute;right:.75rem;bottom:.75rem;width:1.125rem;height:1.125rem;border-radius:50%;background:var(--accent);border:.1875rem solid #0b0c0e}
+.pf-facts{display:flex;flex-direction:column;gap:.75rem;list-style:none;padding:0;margin:0}
+.pf-facts li{display:flex;align-items:center;gap:.75rem;font-size:.875rem;line-height:1.25rem}
+.pf-facts b{display:block;font-weight:500;color:#fff}
+.pf-facts small{display:block;font-size:.75rem;line-height:1rem;color:var(--foreground-dim)}
+.pf-logo{flex:none;width:2.25rem;height:2.25rem;border-radius:.625rem;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--accent)}
+.pf-logo svg{width:1.125rem;height:1.125rem}
+.pf-text{padding-top:1.25rem;min-width:0}
+.pf-text h2{font-weight:600;font-size:2.5rem;line-height:3rem;letter-spacing:-.06rem;background:linear-gradient(to bottom,#fff,#bababa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pf-role{margin-top:.25rem;font-size:1.125rem;line-height:1.75rem;color:#fff}
+.pf-meta{margin-top:.375rem;color:var(--foreground-dim);white-space:normal}
+.pf-lead{margin-top:1.25rem;font-size:1.5rem;line-height:2rem;font-weight:500;letter-spacing:-.03rem;color:#fff}
+.pf-lead em{font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:1.1em;color:var(--accent)}
+.pf-body{margin-top:.75rem;font-size:1rem;line-height:1.625rem;color:var(--foreground-muted);max-width:38rem}
+.pf-high{display:grid;grid-template-columns:1fr 1fr;gap:.625rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.pf-high li{display:flex;align-items:center;gap:.75rem;padding:.75rem .875rem;border-radius:1rem;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
+.pf-high svg{flex:none;width:1.25rem;height:1.25rem;color:var(--accent)}
+.pf-high b{display:block;font-weight:500;font-size:.9375rem;line-height:1.25rem;color:#fff}
+.pf-high small{display:block;font-size:.8125rem;line-height:1.125rem;color:var(--foreground-dim)}
+.pf-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.pf-actions .btn-glass svg{width:.875rem;height:.875rem}
+/* sections */
+.pf-sec{padding:2.5rem;border-top:1px solid rgba(255,255,255,.07)}
+.pf-head{margin-bottom:1.75rem}
+.pf-about .pf-head{margin-bottom:1rem}
+.pf-about .pf-body{margin-top:0;max-width:44rem}
+.pf-head .mono{display:inline-flex;align-items:center;gap:.5rem;color:var(--accent)}
+.pf-head .mono::before{content:"";width:.375rem;height:.375rem;border-radius:50%;background:var(--accent)}
+.pf-head h3{margin-top:.5rem;font-weight:600;font-size:1.75rem;line-height:2.25rem;letter-spacing:-.04rem;color:#fff}
+.pf-head p{margin-top:.375rem;font-size:.9375rem;line-height:1.5rem;color:var(--foreground-muted);max-width:36rem}
+/* certificates: 3D cards that float, tilt under the mouse and lift a "verified" badge off the paper */
+.pf-certs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem;list-style:none;margin:0;padding:0}
+.cert{min-width:0;--d:0s;display:flex;flex-direction:column}
+.cert-stage{position:relative;perspective:62.5rem;padding:.75rem .5rem 1.75rem}
+.cert-float,.app-float{transform-style:preserve-3d;animation:pf-float 6s ease-in-out infinite;animation-delay:var(--d)}
+.cert-card,.app-card{position:relative;transform-style:preserve-3d;will-change:transform;--gx:50%;--gy:0%;--lift:0}
+.cert-card{aspect-ratio:1200/920;border-radius:.875rem}
+.cert-card::before,.cert-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,#d8d5ce,#7d7a74)}
+.cert-card::before{transform:translateZ(-3px)}
+.cert-card::after{transform:translateZ(-6px);background:#3b3a37}
+.cert-face{position:absolute;inset:0;z-index:1;border-radius:inherit;overflow:clip;background:#f4f2ec;border:1px solid rgba(255,255,255,.65);box-shadow:0 1.5rem 2.5rem -1rem rgba(0,0,0,.85)}
+.cert-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.pf-glare{position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;opacity:calc(.25 + var(--lift) * .75);background:radial-gradient(55% 65% at var(--gx) var(--gy),rgba(255,255,255,.42),transparent 70%),linear-gradient(115deg,transparent 35%,rgba(255,255,255,.18) 48%,transparent 60%)}
+.cert-badge{position:absolute;right:-.625rem;top:-.75rem;z-index:3;display:inline-flex;align-items:center;gap:.375rem;padding:.3125rem .625rem .3125rem .4375rem;border-radius:999px;background:#111214;border:1px solid rgb(var(--accent-rgb) / .45);color:#fff;font-family:var(--font-mono);font-size:.6875rem;line-height:1rem;box-shadow:0 .75rem 1.5rem -.5rem rgba(0,0,0,.9);transform:translateZ(calc(1.5rem + var(--lift) * 1.5rem))}
+.cert-badge svg{width:.75rem;height:.75rem;color:var(--accent)}
+.pf-shadow{position:absolute;left:12%;right:12%;bottom:.25rem;height:1.5rem;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);animation:pf-shadow 6s ease-in-out infinite;animation-delay:var(--d);pointer-events:none}
+@keyframes pf-float{0%,100%{transform:translateY(0) rotateX(0deg) rotateZ(0deg)}50%{transform:translateY(-.75rem) rotateX(4deg) rotateZ(-.5deg)}}
+@keyframes pf-shadow{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(.82);opacity:.4}}
+.cert-meta{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:0 .5rem}
+.cert-meta b{display:block;font-weight:500;font-size:1rem;line-height:1.375rem;color:#fff}
+.cert-meta span{display:block;margin:.125rem 0 .875rem;font-size:.8125rem;line-height:1.125rem;color:var(--foreground-dim)}
+.cert-verify{margin-top:auto;display:inline-flex;align-items:center;gap:.5rem;height:2.25rem;padding:0 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.16);font-size:.875rem;font-weight:500;color:#fff;transition:border-color .2s,background-color .2s,color .2s}
+.cert-verify svg{width:.75rem;height:.75rem;color:var(--accent)}
+.cert-verify:hover{border-color:var(--accent);background:rgb(var(--accent-rgb) / .1)}
+/* featured project: Signal A.I */
+.pf-app{display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:center}
+.app-stage{position:relative;perspective:75rem;padding:1rem .5rem 2rem;--d:-2s}
+.app-float{animation-duration:8s}
+.app-card{border-radius:1rem}
+.app-shot{position:relative;z-index:1;border-radius:inherit;overflow:clip;background:#0d1117;border:1px solid rgba(255,255,255,.14);box-shadow:0 2rem 3.5rem -1.25rem rgba(0,0,0,.95)}
+.app-bar{display:flex;align-items:center;gap:.375rem;height:1.75rem;padding:0 .75rem;background:#16191f;border-bottom:1px solid rgba(255,255,255,.08)}
+.app-bar i{width:.4375rem;height:.4375rem;border-radius:50%;background:rgba(255,255,255,.2)}
+.app-bar span{margin-left:.5rem;font-family:var(--font-mono);font-size:.6875rem;line-height:1;color:var(--foreground-dim)}
+.app-shot img{display:block;width:100%;height:auto;aspect-ratio:1280/724}
+.app-card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#1d2128;transform:translateZ(-5px)}
+.app-chip{position:absolute;left:-.75rem;bottom:1.25rem;z-index:3;display:inline-flex;align-items:center;gap:.5rem;padding:.4375rem .75rem;border-radius:.75rem;background:#111214;border:1px solid rgba(255,255,255,.14);font-size:.8125rem;line-height:1.125rem;color:#fff;box-shadow:0 1rem 2rem -.5rem rgba(0,0,0,.9);transform:translateZ(calc(2rem + var(--lift) * 1.5rem))}
+.app-chip i{width:.5rem;height:.5rem;border-radius:50%;background:#3ddc84;box-shadow:0 0 .5rem #3ddc84}
+.app-text h4{font-weight:600;font-size:1.75rem;line-height:2.25rem;letter-spacing:-.04rem;color:#fff}
+.app-text .app-sub{margin-top:.375rem;font-size:.8125rem;line-height:1.25rem;color:var(--accent);white-space:normal}
+.app-text p{margin-top:1rem;font-size:1rem;line-height:1.625rem;color:var(--foreground-muted)}
+.app-feats{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 0;padding:0;list-style:none}
+.app-feats li{padding:.3125rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.12);font-size:.8125rem;line-height:1.125rem;color:rgba(255,255,255,.85)}
+.app-text .btn{margin-top:1.75rem}
+.pf-end{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.75rem 2.5rem;border-top:1px solid rgba(255,255,255,.07);background:linear-gradient(90deg,rgb(var(--accent-rgb) / .08),transparent 60%)}
+.pf-end p{font-size:1.25rem;line-height:1.75rem;font-weight:500;color:#fff}
+.pf-end p span{display:block;font-size:.9375rem;line-height:1.5rem;font-weight:400;color:var(--foreground-muted)}
+/* the hero photo that opens it */
+.fd-hit{position:absolute;inset:0;z-index:4;border-radius:inherit}
+.fd-hit:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.fd-cue{position:absolute;right:.5rem;top:.5rem;z-index:3;display:inline-flex;align-items:center;gap:.25rem;padding:.25rem .5rem;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.2);font-size:.6875rem;line-height:1rem;color:#fff;opacity:0;translate:0 -.25rem;transition:opacity .25s,translate .25s}
+.fd-cue svg{width:.625rem;height:.625rem;color:var(--accent)}
+.fd:hover .fd-cue,.fd:focus-within .fd-cue{opacity:1;translate:0 0}
+@media (hover:none){.fd-cue{opacity:1;translate:0 0}}
+html.rm .cert-float,html.rm .app-float,html.rm .pf-shadow,html[data-gfx="still"] .cert-float,html[data-gfx="still"] .app-float,html[data-gfx="still"] .pf-shadow{animation:none}
+html.rm .profile,html.rm .pf-sheet{transition:none}
+@media (width <= 900px){
+  .profile{padding:2rem 1rem 3rem}
+  .pf-intro{grid-template-columns:1fr;gap:1.5rem;padding:0 2rem 2rem}
+  .pf-side{flex-direction:row;align-items:flex-end;gap:1.5rem;margin-top:-4.5rem}
+  .pf-avatar{width:8.5rem;height:8.5rem;flex:none}
+  .pf-facts{flex-direction:row;flex-wrap:wrap;gap:.75rem 1.5rem;padding-bottom:.25rem}
+  .cert-stage{padding-top:1.5rem}
+  .pf-text{padding-top:0}
+  .pf-sec{padding:2rem}
+  .pf-certs{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -2rem;padding:0 2rem;scrollbar-width:none}
+  .pf-certs::-webkit-scrollbar{display:none}
+  .cert{flex:none;width:19rem;scroll-snap-align:center}
+  .pf-app{grid-template-columns:1fr;gap:1.5rem}
+  .pf-end{padding:1.5rem 2rem}
+}
+@media (width <= 580px){
+  .profile{padding:1rem 0 0}
+  .pf-sheet{border-radius:1.25rem 1.25rem 0 0;min-height:calc(100% - 1rem)}
+  .pf-cover{height:7rem}
+  .pf-cover span{left:1.25rem;top:1.125rem}
+  .pf-cover svg{right:1.5rem;width:8rem;height:8rem}
+  .pf-intro{padding:0 1.25rem 1.75rem}
+  .pf-side{flex-direction:column;align-items:flex-start;gap:1rem;margin-top:-3.75rem}
+  .pf-avatar{width:7.5rem;height:7.5rem}
+  .pf-facts{flex-direction:row;flex-wrap:wrap;gap:.75rem 1.25rem}
+  .pf-text h2{font-size:2rem;line-height:2.5rem}
+  .pf-lead{font-size:1.25rem;line-height:1.75rem}
+  .pf-high{grid-template-columns:1fr}
+  .pf-actions .btn{width:100%}
+  .pf-sec{padding:1.75rem 1.25rem}
+  .pf-certs{margin:0 -1.25rem;padding:0 1.25rem}
+  .cert{width:17rem}
+  .pf-end{flex-direction:column;align-items:stretch;padding:1.5rem 1.25rem 2rem}
+  .pf-end .btn{width:100%}
+}
+
 /* ===================== palette switcher (dev tool — delete before launch) ===================== */
 .palette{position:fixed;left:12px;bottom:12px;z-index:45;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(10,11,12,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 22px -4px rgba(0,0,0,.6);font-family:var(--font-mono);font-size:11px;line-height:16px;color:var(--foreground-muted)}
 html[data-preload] .palette{opacity:0}
@@ -1161,6 +1350,8 @@ html:not(.js) .ap-bar{scale:1}
             <div class="fd-photo"><img src="assets/team/paul.webp" alt="Paul V., founder" width="1092" height="1441" style="--z:2;--ox:42%;--oy:14%" fetchpriority="high"></div>
             <figcaption><b>Paul V.</b><small class="mono">founder</small></figcaption>
             <i class="fd-sheen"></i>
+            <span class="fd-cue mono" aria-hidden="true">profile<svg viewBox="0 0 16 16"><use href="#arrow"/></svg></span>
+            <a class="fd-hit" href="#paul" aria-label="Open Paul V.'s profile" aria-haspopup="dialog" data-cursor-label="profile"></a>
           </figure>
           <figure class="fd">
             <div class="fd-photo"><img src="assets/team/belusa.webp" alt="Belusa T., partner" width="1199" height="1312" style="--z:1.12;--ox:50%;--oy:12%" fetchpriority="high"></div>
@@ -1641,6 +1832,140 @@ html:not(.js) .ap-bar{scale:1}
 <div class="lo-flight" hidden aria-hidden="true"><span class="tile tile-dark"><svg viewBox="0 0 28 28"><use href="#glyph"/></svg></span><span class="tile tile-accent cover"><svg viewBox="0 0 28 28"><use href="#glyph"/></svg></span></div>
 <div class="cursor" aria-hidden="true"><i></i><span></span></div>
 
+<!-- PAUL'S PROFILE — opens from his photo in the hero, or any link to #paul (the blog byline links to /#paul).
+     Certificates live in assets/certs/ (1200×920 webp, the grey page frame cropped off). To add one, copy a whole
+     <li class="cert"> block, swap the picture, name, date and the Coursera verify address, and give it its own --d. -->
+<dialog class="profile" id="paul" aria-labelledby="pf-name" data-lenis-prevent>
+  <div class="pf-sheet" tabindex="-1" autofocus>
+    <button class="pf-close" type="button" aria-label="Close profile"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <div class="pf-cover" aria-hidden="true"><span class="mono">studio / founder</span><svg viewBox="0 0 28 28"><use href="#glyph"/></svg></div>
+
+    <header class="pf-intro">
+      <div class="pf-side">
+        <div class="pf-avatar"><img src="assets/profile/paul.webp" alt="Paul V." width="360" height="360" loading="lazy"><i title="Taking new projects"></i></div>
+        <ul class="pf-facts">
+          <li><span class="pf-logo"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#glyph"/></svg></span><span><b>Studio</b><small>Founder</small></span></li>
+          <li><span class="pf-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9zm4 2.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.8M22 9v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Surrey Business School</b><small>Graduate</small></span></li>
+        </ul>
+      </div>
+      <div class="pf-text">
+        <h2 id="pf-name">Paul V.</h2>
+        <p class="pf-role">Founder of Studio · UI consultant &amp; app builder</p>
+        <p class="pf-meta mono">surrey business school graduate · google ai certificates</p>
+        <p class="pf-lead">I design websites that turn visitors into <em>booked calls.</em></p>
+        <div class="pf-actions">
+          <a class="btn btn-lime btn-lg" href="#contact" data-lime>Book a call with Paul</a>
+          <a class="btn btn-glass btn-lg" href="https://signalai.ai.studio" target="_blank" rel="noopener" data-glass>Try Signal A.I<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </header>
+
+    <section class="pf-sec" aria-labelledby="pf-certs-h">
+      <div class="pf-head">
+        <span class="mono">credentials</span>
+        <h3 id="pf-certs-h">Licenses &amp; certifications</h3>
+        <p>Three AI courses authorized by Google and completed on Coursera. Each certificate can be checked on Coursera's own site.</p>
+      </div>
+      <ul class="pf-certs">
+        <li class="cert" style="--d:0s">
+          <div class="cert-stage">
+            <div class="cert-float"><div class="cert-card" data-tilt="12">
+              <div class="cert-face">
+                <img src="assets/certs/google-ai-app-building.webp" alt="Google AI for App Building course certificate, completed on Coursera on Dec 14, 2026" width="1200" height="920" loading="lazy">
+              </div>
+              <i class="pf-glare"></i>
+              <span class="cert-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Google</span>
+            </div></div>
+            <i class="pf-shadow"></i>
+          </div>
+          <div class="cert-meta">
+            <b>AI for App Building</b><span>Google · Coursera · <time datetime="2026-12-14">issued Dec 2026</time></span>
+            <a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/32TV5HC4LUC0" target="_blank" rel="noopener" aria-label="Verify the AI for App Building certificate on Coursera">Verify credential<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="cert" style="--d:-2s">
+          <div class="cert-stage">
+            <div class="cert-float"><div class="cert-card" data-tilt="12">
+              <div class="cert-face">
+                <img src="assets/certs/google-ai-writing-communicating.webp" alt="Google AI for Writing and Communicating course certificate, completed on Coursera on Nov 19, 2026" width="1200" height="920" loading="lazy">
+              </div>
+              <i class="pf-glare"></i>
+              <span class="cert-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Google</span>
+            </div></div>
+            <i class="pf-shadow"></i>
+          </div>
+          <div class="cert-meta">
+            <b>AI for Writing and Communicating</b><span>Google · Coursera · <time datetime="2026-11-19">issued Nov 2026</time></span>
+            <a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/CYE4AXBMLENS" target="_blank" rel="noopener" aria-label="Verify the AI for Writing and Communicating certificate on Coursera">Verify credential<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="cert" style="--d:-4s">
+          <div class="cert-stage">
+            <div class="cert-float"><div class="cert-card" data-tilt="12">
+              <div class="cert-face">
+                <img src="assets/certs/google-ai-research-insights.webp" alt="Google AI for Research and Insights course certificate, completed on Coursera on Sep 29, 2026" width="1200" height="920" loading="lazy">
+              </div>
+              <i class="pf-glare"></i>
+              <span class="cert-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Google</span>
+            </div></div>
+            <i class="pf-shadow"></i>
+          </div>
+          <div class="cert-meta">
+            <b>AI for Research and Insights</b><span>Google · Coursera · <time datetime="2026-09-29">issued Sep 2026</time></span>
+            <a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/NRRDAF0S1U44" target="_blank" rel="noopener" aria-label="Verify the AI for Research and Insights certificate on Coursera">Verify credential<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="pf-sec" aria-labelledby="pf-app-h">
+      <div class="pf-head">
+        <span class="mono">built with google gemini</span>
+        <h3 id="pf-app-h">Featured project</h3>
+      </div>
+      <div class="pf-app">
+        <div class="app-stage">
+          <div class="app-float"><div class="app-card" data-tilt="7">
+            <div class="app-shot">
+              <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>signalai.ai.studio</span></div>
+              <img src="assets/profile/signal-ai.webp" alt="Signal A.I live wire: AI model and research news sorted by topic, with the sources it monitors" width="1280" height="724" loading="lazy">
+            </div>
+            <i class="pf-glare"></i>
+            <span class="app-chip"><i></i>Live · scans every 60 s</span>
+          </div></div>
+          <i class="pf-shadow" style="--d:-2s;animation-duration:8s"></i>
+        </div>
+        <div class="app-text">
+          <h4>Signal A.I</h4>
+          <p class="app-sub mono">lead data extraction · AI news monitoring</p>
+          <p>Signal A.I watches the AI industry so you don't have to. Every 60 seconds it scans primary research labs, arXiv preprints and verified technology desks, sorts each story into models, research, industry, policy or tools, and turns it into a short brief with a balanced take.</p>
+          <ul class="app-feats"><li>Live 60-second wire</li><li>AI briefs</li><li>Alerts &amp; saved stories</li><li>English · Romanian</li></ul>
+          <a class="btn btn-glass btn-lg" href="https://signalai.ai.studio" target="_blank" rel="noopener" data-glass>Open Signal A.I<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pf-sec pf-about" aria-labelledby="pf-about-h">
+      <div class="pf-head">
+        <span class="mono">about</span>
+        <h3 id="pf-about-h">About Paul</h3>
+      </div>
+      <p class="pf-body">As a Surrey Business School graduate, I treat your website as a sales tool: every page starts with who your customers are and the one step they should take next. Graphic and web design is my passion, and UI consulting and app building are what I do every day. When you hire Studio, you work with me directly, from the first call to launch day.</p>
+      <ul class="pf-high">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9zm4 2.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Surrey Business School</b><small>Graduate, business first</small></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zm10-13l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Graphic &amp; web design</b><small>My passion</small></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 9v10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>UI consultant</b><small>Screens people get at a glance</small></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.7 4.6 3.4 7.3 8 8-4.6.7-7.3 3.4-8 8-.7-4.6-3.4-7.3-8-8 4.6-.7 7.3-3.4 8-8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>App builder</b><small>AI apps with Google Gemini</small></span></li>
+      </ul>
+    </section>
+
+    <div class="pf-end">
+      <p>Have a project in mind?<span>Tell me about your business and I'll reply within 24 hours.</span></p>
+      <a class="btn btn-lime btn-lg" href="#contact" data-lime>Book a call</a>
+    </div>
+  </div>
+</dialog>
+
 <!-- DEV TOOL — palette switcher. Delete this block (and the PALETTES list in the script) once the colours are picked. -->
 <div class="palette" role="group" aria-label="Try a palette">
   <span>palette</span><span class="pal-name">lime</span>
@@ -1727,7 +2052,8 @@ for (const ev of ['pointermove', 'pointerdown', 'wheel', 'keydown', 'touchstart'
 on('release', poke);   // the stream's reveal always plays at the full rate
 const isCalm = now => now - lastInput > CALM_AFTER;
 const ambientGap = now => isCalm(now) ? FRAME_GAP.calm : COARSE.matches ? FRAME_GAP.touch : FRAME_GAP.active;
-function onAmbient(fn) { return onFrame(now => { if (ambientDue) fn(now); }); }
+let ambientHold = false;   // true while a full-screen layer (Paul's profile) covers the page: its loops can rest
+function onAmbient(fn) { return onFrame(now => { if (ambientDue && !ambientHold) fn(now); }); }
 
 class Spring {
   constructor(value = 0, config = SPRING, onChange = null) {
@@ -1814,7 +2140,7 @@ function scrollToTarget(el) {
 {
   const id = decodeURIComponent(location.hash.slice(1));
   if (id && id !== 'top') on('fold', () => requestAnimationFrame(() => {
-    const el = document.getElementById(id); if (!el) return;
+    const el = document.getElementById(id); if (!el || el.tagName === 'DIALOG') return;   // #paul opens a profile instead
     if (lenis) lenis.scrollTo(el, { offset: -navOffset(), immediate: true, force: true });
     else window.scrollTo(0, el.getBoundingClientRect().top + scrollY - navOffset());
   }));
@@ -1824,7 +2150,10 @@ document.addEventListener('click', e => {
   const id = a.getAttribute('href').slice(1);
   const el = id === 'top' || id === '' ? root : document.getElementById(id);
   if (!el) { e.preventDefault(); return; }       // placeholder links (#linkedin…) do nothing for now
-  e.preventDefault(); scrollToTarget(el);
+  e.preventDefault();
+  if (el.tagName === 'DIALOG') { el.dispatchEvent(new Event('request-open')); return; }   // #paul → his profile
+  const box = a.closest('dialog[open]'); if (box) box.dispatchEvent(new Event('request-close'));   // e.g. "Book a call" inside the profile
+  scrollToTarget(el);
   if (id === 'contact') setTimeout(() => $('#footer-email')?.focus({ preventScroll: true }), 1300);
 });
 
@@ -2455,13 +2784,14 @@ async function initStream() {
 
   /* life cycle */
   let un = null;
-  const running = () => !STILL && released && !document.hidden && !root.hasAttribute('data-preload-closing');
+  const running = () => !STILL && released && !document.hidden && !ambientHold && !root.hasAttribute('data-preload-closing');
   const sync = () => {
     if (running() && !un) un = onFrame(tick);
     else if (!running() && un) { un(); un = null; lastTime = -1; win0 = -1; }
   };
   document.addEventListener('visibilitychange', sync);
   on('release', sync);
+  on('profile', sync);
   scrollSubs.add(y => { setScroll(y); if (STILL) render(STILL_MS); });
   const relayout = () => { const changed = resize(); bake(); if (STILL) render(STILL_MS); return changed; };
   let rt = 0; const queue = () => { clearTimeout(rt); rt = setTimeout(relayout, 120); };
@@ -3568,6 +3898,69 @@ function initPalette() {
 }
 
 /* =====================================================================
+   PAUL'S PROFILE — a dialog over the page, opened from his hero photo or any link to #paul.
+   While it is open the page underneath rests (Lenis, the stream, every ambient loop); the address
+   shows #paul so the profile can be shared, and goes back when it closes.
+   ===================================================================== */
+function initProfile() {
+  const dlg = $('#paul'); if (!dlg || typeof dlg.showModal !== 'function') return;
+  const sheet = $('.pf-sheet', dlg);
+  let open = false, timer = 0;
+  const setHash = want => {
+    if ((location.hash === '#paul') === want) return;
+    history.replaceState(history.state, '', location.pathname + location.search + (want ? '#paul' : ''));
+  };
+  const rest = on => {
+    ambientHold = on; root.toggleAttribute('data-profile', on);
+    if (lenis) { if (on) lenis.stop(); else lenis.start(); }
+    emit('profile');
+  };
+  const show = () => {
+    if (open) return; open = true; clearTimeout(timer);
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0; rest(true); setHash(true);
+    if (RM) dlg.classList.add('in');
+    else requestAnimationFrame(() => requestAnimationFrame(() => { if (open) dlg.classList.add('in'); }));
+  };
+  const hide = (now = false) => {
+    if (!open) return; open = false;
+    dlg.classList.remove('in'); rest(false); setHash(false);
+    clearTimeout(timer);
+    if (now || RM) { if (dlg.open) dlg.close(); }
+    else timer = setTimeout(() => { if (!open && dlg.open) dlg.close(); }, 380);
+  };
+  dlg.addEventListener('request-open', show);
+  dlg.addEventListener('request-close', () => hide());
+  dlg.addEventListener('cancel', e => { e.preventDefault(); hide(); });   // Esc, or the back gesture on Android
+  dlg.addEventListener('close', () => hide(true));                       // closed some other way: put the page back
+  $('.pf-close', dlg).addEventListener('click', () => hide());
+  dlg.addEventListener('click', e => { if (!sheet.contains(e.target)) hide(); });   // the dimmed area around the sheet
+  addEventListener('hashchange', () => { if (location.hash === '#paul') show(); });
+  if (location.hash === '#paul') on('release', show);                   // arriving from the blog byline
+
+  /* certificates and the app card: tilt toward the mouse, lift, and catch the light (like the LiraPay card) */
+  if (RM || !FINE.matches) return;
+  $$('[data-tilt]', dlg).forEach(card => {
+    const zone = card.closest('.cert-stage, .app-stage') || card, max = +card.dataset.tilt || 10, o = {};
+    const render = () => {
+      if (!o.s) return;
+      const x = o.x.pos, y = o.y.pos, s = o.s.pos;
+      card.style.transform = Math.abs(x) + Math.abs(y) + Math.abs(s) < 1e-4 ? ''
+        : `translateZ(${(s * 28).toFixed(2)}px) rotateX(${(-y * max * .8).toFixed(3)}deg) rotateY(${(x * max).toFixed(3)}deg)`;
+      card.style.setProperty('--lift', s.toFixed(3));
+    };
+    o.x = new Spring(0, SOFT, render); o.y = new Spring(0, SOFT, render); o.s = new Spring(0, SOFT, render);
+    zone.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = zone.getBoundingClientRect(), px = clamp((e.clientX - r.left) / r.width), py = clamp((e.clientY - r.top) / r.height);
+      o.x.start(px * 2 - 1); o.y.start(py * 2 - 1); o.s.start(1);
+      card.style.setProperty('--gx', (px * 100).toFixed(1) + '%'); card.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+    });
+    zone.addEventListener('pointerleave', () => { o.x.start(0); o.y.start(0); o.s.start(0); });
+  });
+}
+
+/* =====================================================================
    BOOT
    ===================================================================== */
 const safe = (name, fn) => { try { fn(); } catch (e) { console.error(`[${name}]`, e); } };
@@ -3581,6 +3974,7 @@ safe('scrollblur', initScrollBlur);
 safe('logo-open', initLogoOpen);
 safe('hero', initHero);
 safe('founders', initFounders);
+safe('profile', initProfile);
 safe('breath', initBreath);
 safe('work', initWork);
 safe('services', initServices);

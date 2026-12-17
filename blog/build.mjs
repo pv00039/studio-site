@@ -21,7 +21,8 @@ const SITE_NAME = 'Studio';
 const INDEXABLE = false;   // false = pages ask search engines not to index them, like the main page does now. Set true at launch.
 const DEFAULT_AUTHOR = 'Paul V.';
 const AUTHORS = {
-  'Paul V.': { role: 'Founder', photo: 'assets/team/paul-avatar.webp' },
+  // profile: where the byline links (a page or #section of the main site); leave it out for no link
+  'Paul V.': { role: 'Founder', photo: 'assets/team/paul-avatar.webp', profile: '#paul' },
   'Belusa T.': { role: 'Partner', photo: 'assets/team/belusa-avatar.webp' },
 };
 const BLOG_TITLE = 'Web Design Blog for US Business Owners';
@@ -285,7 +286,7 @@ function articlePage(p, all) {
       {
         '@type': 'BlogPosting', headline: p.title, description: p.description, inLanguage: 'en-US',
         datePublished: p.date, dateModified: p.updated || p.date, wordCount: p.words,
-        author: { '@type': 'Person', name: p.author, ...(who ? { jobTitle: who.role } : {}), url: `${SITE_URL}/#founders` },
+        author: { '@type': 'Person', name: p.author, ...(who ? { jobTitle: who.role } : {}), url: `${SITE_URL}/${who?.profile || '#founders'}` },
         publisher: organization, mainEntityOfPage: canonical,
         ...(p.tags.length ? { keywords: p.tags.join(', ') } : {}), ...(image ? { image: [image] } : {}),
       },
@@ -312,8 +313,8 @@ ${bar({ toRoot, toBlog })}
       <h1>${esc(p.title)}</h1>
       <p class="lede">${esc(p.description)}</p>
       <div class="byline">
-        ${who ? `<img class="avatar" src="${toRoot}${who.photo}" alt="" width="40" height="40">` : ''}
-        <p class="who"><b>${esc(p.author)}</b>${who ? `<span class="mono dim">${esc(who.role.toLowerCase())}</span>` : ''}</p>
+        ${who?.profile ? `<a class="by-link" href="${toRoot}${who.profile}" aria-label="${esc(p.author)}'s profile">` : ''}${who ? `<img class="avatar" src="${toRoot}${who.photo}" alt="" width="40" height="40">` : ''}
+        <p class="who"><b>${esc(p.author)}</b>${who ? `<span class="mono dim">${esc(who.role.toLowerCase())}</span>` : ''}</p>${who?.profile ? '</a>' : ''}
         <p class="when mono dim">${meta(p)}${p.updated ? `<span aria-hidden="true">·</span>updated <time datetime="${p.updated}">${prettyDate(p.updated)}</time>` : ''}</p>
       </div>
     </header>

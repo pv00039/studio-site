@@ -81,6 +81,10 @@ h1 em,h2 em{font-family:var(--font-serif);font-weight:400;letter-spacing:0;color
 .who{display:flex;flex-direction:column;line-height:1.25}
 .who b{font-weight:500}
 .who .mono{font-size:.75rem}
+.by-link{display:flex;align-items:center;gap:1rem;color:inherit;text-decoration:none;border-radius:999px}
+.by-link:hover .who b{color:var(--accent)}
+.by-link:hover .avatar{border-color:var(--accent)}
+.by-link .who b::after{content:" \2197";font-size:.75em;color:var(--accent);opacity:.8}
 .when{display:flex;flex-wrap:wrap;gap:.5rem;margin-left:auto}
 .card-meta [aria-hidden],.when [aria-hidden]{opacity:.6}
 .toc{margin-top:2rem;padding:1.25rem 1.5rem;border-radius:1rem;border:1px solid rgba(255,255,255,.08);background:#08090a}
