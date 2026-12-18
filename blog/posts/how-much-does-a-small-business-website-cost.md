@@ -6,7 +6,7 @@ author: Paul V.
 tags: [pricing, small business, web design]
 ---
 
-A small business website can cost anything from a few hundred dollars, if you build it yourself on a website builder, to well into five figures for a large custom build at an agency. Most service businesses land somewhere in between. As a reference point, our own fixed prices are **$1,400** for a single landing page, **$3,800** for a website of up to eight pages, and **$8,000** for a larger site of up to 30 pages with custom interactions and integrations.
+A small business website can cost anything from a few hundred dollars, if you build it yourself on a website builder, to well into five figures for a large custom build at an agency. Most service businesses land somewhere in between. As a reference point, our own fixed prices are **$1,400** for a site of one to three pages, **$3,800** for a website of up to eight pages, and **$8,000** for a larger site of up to 30 pages with custom interactions and integrations.
 
 The price depends less on the number of pages than on four things: how much of the design is custom, who writes the words, what the site has to connect to, and how much help you want after launch. This guide walks through each one, so you can tell a fair quote from an expensive one.
 
@@ -16,7 +16,7 @@ Here is what each of our three price points includes. Other studios package thin
 
 | Budget | What you get | A good fit for |
 |---|---|---|
-| $1,400 | One conversion landing page: copy, wireframe and design, built in Framer or Webflow, plus 30 days of tweaks | A new business, a single offer, or a page for paid ads |
+| $1,400 | One to three conversion-focused pages: copy, wireframe and design, built in Framer or Webflow, plus 30 days of tweaks | A new business, a single offer, or a page for paid ads |
 | $3,800 | Up to 8 pages: strategy, copy and design, motion and a 3D hero, a CMS you can edit yourself, analytics set up before launch | Most service businesses that need a full website |
 | $8,000 | Up to 30 pages: custom interactions, a headless CMS and integrations, 90 days of conversion testing, and both of us on call after launch | Businesses with many services or locations, or systems to connect |
 

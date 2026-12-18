@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 
 /* ---------- settings ---------- */
 const SITE_URL = 'https://pv00039.github.io/studio-site';   // no trailing slash — change this when the site moves to its own domain
-const SITE_NAME = 'Studio';
+const SITE_NAME = 'Vibio Tech';
 const INDEXABLE = false;   // false = pages ask search engines not to index them, like the main page does now. Set true at launch.
 const DEFAULT_AUTHOR = 'Paul V.';
 const AUTHORS = {
@@ -193,7 +193,7 @@ function readPosts() {
 }
 
 /* ---------- shared page parts ---------- */
-const GLYPH = '<svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M14 7c.54 3.96 3.04 6.46 7 7-3.96.54-6.46 3.04-7 7-.54-3.96-3.04-6.46-7-7 3.96-.54 6.46-3.04 7-7z"/><circle cx="20.6" cy="7.4" r="1.35" fill="currentColor" opacity=".6"/></svg>';
+const GLYPH = '<svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M14.02 15.28L13.95 15.38L13.93 15.52L13.93 19.45L13.98 19.76L14.09 19.98L14.33 20.15L14.76 20.22L18.60 20.23L18.79 20.18L18.88 20.07L18.90 19.98L18.78 19.81L17.42 19.14L16.43 18.60L15.82 18.05L15.54 17.72L15.32 17.36L14.37 15.42L14.21 15.27L14.10 15.25ZM24.10 8.16L23.92 8.16L23.70 8.27L17.24 12.59L16.91 12.91L16.69 13.24L16.52 13.65L16.45 14.07L16.48 14.57L16.60 15.02L16.83 15.43L17.11 15.75L23.51 20.03L23.83 20.23L24.01 20.26L24.26 20.20L24.41 20.06L24.50 19.82L24.46 19.63L24.28 19.33L21.58 15.71L21.37 15.30L21.24 14.91L21.17 14.50L21.16 14.08L21.28 13.36L21.41 13.02L21.63 12.62L24.17 9.22L24.45 8.79L24.50 8.60L24.45 8.40L24.31 8.24ZM18.82 8.28L18.71 8.21L18.59 8.19L15.27 8.20L14.79 7.87L14.27 7.74L12.70 7.74L12.23 7.85L11.90 8.04L11.62 8.30L11.43 8.59L11.32 8.88L11.27 9.12L11.25 10.72L11.17 11.18L11.05 11.48L10.73 11.92L10.34 12.30L9.92 12.59L9.61 12.69L8.47 12.69L8.28 12.65L7.78 12.45L7.34 12.10L7.03 11.68L6.80 11.18L6.63 10.56L6.63 9.75L6.60 9.57L6.45 9.29L6.21 9.08L5.86 8.97L4.28 8.97L4.01 9.03L3.84 9.13L3.63 9.36L3.51 9.68L3.51 11.38L3.56 11.59L3.68 11.79L3.92 11.99L4.18 12.09L5.23 12.10L5.90 12.22L6.45 12.40L6.78 12.61L7.03 12.89L7.20 13.24L7.25 13.55L7.25 15.04L7.22 15.53L7.12 15.81L6.93 16.08L6.53 16.43L6.02 16.68L4.42 16.69L4.07 16.85L3.87 17.06L3.74 17.44L3.74 18.87L3.79 19.10L3.90 19.31L4.17 19.55L4.51 19.65L5.94 19.65L6.16 19.60L6.37 19.49L6.60 19.24L6.70 18.96L6.72 17.63L6.91 17.23L7.07 16.97L7.46 16.56L7.76 16.34L8.10 16.18L9.94 16.17L10.25 16.07L10.51 15.83L10.61 15.66L10.67 15.38L10.67 13.43L10.86 13.00L11.20 12.61L11.60 12.35L12.16 12.19L13.87 12.17L13.93 12.22L13.91 12.84L13.95 13.07L14.06 13.16L14.23 13.15L14.81 12.03L15.20 11.76L15.51 11.36L15.67 10.93L15.70 10.51L15.80 10.36L16.21 9.99L16.72 9.64L18.76 8.62L18.86 8.46Z"/></svg>';
 const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function head({ title, description, canonical, toBlog, type = 'website', image = '', extra = '' }) {
@@ -231,7 +231,7 @@ function bar({ toRoot, toBlog, onBlogIndex }) {
     <nav class="bar-links" aria-label="Primary"><ul>
       <li><a href="${toRoot}#work">Work</a></li><li><a href="${toRoot}#services">Services</a></li><li><a href="${toRoot}#pricing">Pricing</a></li><li><a href="${toBlog || './'}"${onBlogIndex ? ' aria-current="page"' : ''}>Blog</a></li>
     </ul></nav>
-    <a class="btn btn-accent" href="${toRoot}#contact">Book a call</a>
+    <a class="btn btn-accent" href="https://calendly.com/myculturebusiness/30min" target="_blank" rel="noopener">Book a call</a>
   </div>
 </header>`;
 }
@@ -241,7 +241,7 @@ function cta(toRoot) {
   <p class="eyebrow mono"><span class="dot"></span>work with us</p>
   <h2 id="cta-title">Want a website that books <em>calls</em>?</h2>
   <p>Fixed prices from $1,400, quoted up front and paid in three milestones. Tell us about your business and we'll reply within 24 hours.</p>
-  <div class="cta-actions"><a class="btn btn-accent btn-lg" href="${toRoot}#contact">Book a call</a><a class="btn btn-ghost btn-lg" href="${toRoot}#pricing">See pricing</a></div>
+  <div class="cta-actions"><a class="btn btn-accent btn-lg" href="https://calendly.com/myculturebusiness/30min" target="_blank" rel="noopener">Book a call</a><a class="btn btn-ghost btn-lg" href="${toRoot}#pricing">See pricing</a></div>
 </aside>`;
 }
 

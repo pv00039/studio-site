@@ -1,4 +1,4 @@
-# Studio site (starting example)
+# Vibio Tech site
 
 An immersive, single-page website for a two-person web-design studio, built to turn first visits into booked calls. It is a work in progress: the name, colours, project shots and some numbers are still placeholders.
 
@@ -21,6 +21,8 @@ The design is based on the [getlayers.ai](https://getlayers.ai/templates) "Relay
 **Paul's profile** opens when someone clicks his photo in the hero. It's a LinkedIn-style panel with his pitch, his three Google AI course certificates as floating 3D cards with "Verify credential" links, and his app Signal A.I. To add another certificate, copy one `<li class="cert">` block in `index.html` (search `PAUL'S PROFILE`) and swap its picture (in `assets/certs/`), name, date and verify address. You can link straight to it with `#paul`; the blog byline does this. While it's open, the 3D background and every looping animation underneath pause.
 
 **Belusa's profile** works the same way (her hero photo, or any link to `#belusa`). Its featured work is the depth swarm: two pictures (`assets/depth-swarm/*.webp`) turned into 3D point clouds by an AI depth model that runs in the visitor's browser (raw WebGL2 + onnxruntime-web). Its source is in `depth-swarm/` (the 8 engine files are kept verbatim); after changing it, run `npm install` once and then `npm run build` in that folder, which writes `assets/depth-swarm/`. The engine loads only when her profile opens; the 27 MB depth model is downloaded from Hugging Face on first use and cached by the browser.
+
+**Selected work** (`#work`, under "Work that earned its keep.") shows the Mirror Hall (`assets/showcase/hall.js`): a ring of project cards over black reflective water; drag to turn it, click a card to bring it to the front, click the front card to follow its link. The cards are the hidden `.hall-list` in `index.html` (title, link or note, picture in `assets/showcase/`); the last card plays a tunnel fly-through (artworks in `assets/showcase/tunnel/`) with "Your next website starts here". The HUD uses the site's own type (Inter + Fragment Mono). The module and three.js load only when the section comes near, and it renders only while it is on screen.
 
 The **blog** lives at `/blog/`. Each article is its own fast, static page, with no 3D background and no animation.
 
@@ -81,8 +83,8 @@ Notes:
 
 ## Replace before launch
 
-- [ ] **Name and logo**: "Studio" is a placeholder everywhere (title, nav, footer, and the `name` in the JSON-LD in `<head>`). The logo is one SVG `<symbol id="glyph">`, so swapping it updates every copy.
-- [ ] **Project screenshots**: `assets/work/01.jpg` to `03.jpg` (3:2, about 1500×1000). Until they exist, a drawn placeholder shows. Also set each card's link (`href`), name and category.
+- [x] **Name and logo**: the name is **Vibio Tech** (title, nav, footer, JSON-LD, blog `SITE_NAME`, legal pages). The mark is one SVG `<symbol id="glyph">` traced from the logo; the blog template and the legal pages carry an inline copy of the same path.
+- [ ] **Coffee Roastery card**: the card plays `assets/showcase/coffee-roastery.mp4` (made in Higgsfield, 8 s loop, about 400 KB; any `.hall-list` item can take a `data-video`, with its `data-img` shown until the clip can play and for reduced motion). When that site exists, add its link and drop "coming soon".
 - [ ] **What each plan includes**: the prices are set; check the feature lists on the three cards, and the matching lines in the SEO copy and JSON-LD.
 - [ ] **Results numbers and client quotes** ("Client name") in the Results section.
 - [ ] **SEO copy promises**: timelines, payment milestones, support after launch and platforms in the FAQ should match how you actually work.
@@ -92,3 +94,5 @@ Notes:
 - [ ] **Search engines**: remove the `<meta name="robots" content="noindex, nofollow">` line once the content is real. Until then, Google won't index the page or its SEO copy. For the blog, set `INDEXABLE = true` in `blog/build.mjs` and rebuild.
 - [ ] **Own domain**: when the site moves off `pv00039.github.io/studio-site`, change `SITE_URL` in `blog/build.mjs` and rebuild, so the sitemap, feed and article addresses point to the new domain. `robots.txt` only works at the root of a domain, so it starts working then. Add the domain to Google Search Console and submit `sitemap.xml`.
 - [ ] **First article**: `blog/posts/how-much-does-a-small-business-website-cost.md` quotes your three plans and the "reply within 24 hours" promise. Update it if the plans change.
+
+**Privacy** (`privacy/`), **Terms** (`terms/`) and **Cookies** (`cookies/`) are hand-written pages styled like the blog (they reuse `blog/tokens.css` and `blog/blog.css`). They are drafts: every amber `<mark class="todo">` is a detail still to fill in (legal name, address, contact email, governing law…), and all three should be checked by a lawyer before launch. Update the Cookies page whenever a tool that stores data (analytics, a booking calendar) is added.
