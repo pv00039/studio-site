@@ -92,8 +92,20 @@ document.addEventListener("DOMContentLoaded",function(){setTimeout(bail,2500)});
     },
     {
      "@type": "Person",
+     "@id": "#belusa",
      "name": "Belusa T.",
-     "jobTitle": "Partner"
+     "jobTitle": "Partner and designer",
+     "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Otis College of Art and Design",
+      "address": {
+       "@type": "PostalAddress",
+       "addressLocality": "Los Angeles",
+       "addressRegion": "CA",
+       "addressCountry": "US"
+      }
+     },
+     "knowsAbout": ["Visual design", "Brand design", "Web design"]
     }
    ],
    "knowsAbout": [
@@ -1102,12 +1114,12 @@ html.rm .lo-mark{display:none}
   .seo-cta .btn{width:100%}
 }
 
-/* ===================== Paul's profile (opens from his photo, or any link to #paul) ===================== */
+/* ===================== Founder profiles: Paul (#paul) and Belusa (#belusa), opened from their photos ===================== */
 /* the whole dialog is the dimmed backdrop and scrolls; the sheet sits inside it. While it is open the page
    underneath stops: Lenis, the stream and every ambient loop (see ambientHold) */
 html[data-profile]{overflow:hidden;scrollbar-gutter:stable}
 html[data-profile] .cursor{visibility:hidden}
-.profile{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:3rem 1.5rem 4rem;border:0;background:rgba(0,0,0,0);color:var(--foreground);overflow-y:auto;overscroll-behavior:contain;transition:background-color .35s ease}
+.profile{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:1.75rem 1.5rem 4rem;border:0;background:rgba(0,0,0,0);color:var(--foreground);overflow-y:auto;overscroll-behavior:contain;transition:background-color .35s ease}
 .profile::backdrop{background:transparent}
 .profile.in{background:rgba(0,0,0,.8)}
 .pf-sheet{position:relative;width:min(60rem,100%);margin:0 auto;border-radius:1.75rem;background:#0b0c0e;border:1px solid rgba(255,255,255,.09);box-shadow:0 2.5rem 6rem -1.5rem rgba(0,0,0,.9);overflow:clip;
@@ -1140,8 +1152,7 @@ html[data-profile] .cursor{visibility:hidden}
 .pf-logo svg{width:1.125rem;height:1.125rem}
 .pf-text{padding-top:1.25rem;min-width:0}
 .pf-text h2{font-weight:600;font-size:2.5rem;line-height:3rem;letter-spacing:-.06rem;background:linear-gradient(to bottom,#fff,#bababa);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pf-role{margin-top:.25rem;font-size:1.125rem;line-height:1.75rem;color:#fff}
-.pf-meta{margin-top:.375rem;color:var(--foreground-dim);white-space:normal}
+.pf-role{margin-top:.375rem;color:rgba(255,255,255,.6);white-space:normal}
 .pf-lead{margin-top:1.25rem;font-size:1.5rem;line-height:2rem;font-weight:500;letter-spacing:-.03rem;color:#fff}
 .pf-lead em{font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:1.1em;color:var(--accent)}
 .pf-body{margin-top:.75rem;font-size:1rem;line-height:1.625rem;color:var(--foreground-muted);max-width:38rem}
@@ -1154,7 +1165,8 @@ html[data-profile] .cursor{visibility:hidden}
 .pf-actions .btn-glass svg{width:.875rem;height:.875rem}
 /* sections */
 .pf-sec{padding:2.5rem;border-top:1px solid rgba(255,255,255,.07)}
-.pf-head{margin-bottom:1.75rem}
+.pf-head{margin-bottom:1.5rem}
+.pf-intro + .pf-sec{padding-top:2rem}   /* the certificates: as high as the header allows */
 .pf-about .pf-head{margin-bottom:1rem}
 .pf-about .pf-body{margin-top:0;max-width:44rem}
 .pf-head .mono{display:inline-flex;align-items:center;gap:.5rem;color:var(--accent)}
@@ -1204,6 +1216,22 @@ html[data-profile] .cursor{visibility:hidden}
 .app-feats{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 0;padding:0;list-style:none}
 .app-feats li{padding:.3125rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.12);font-size:.8125rem;line-height:1.125rem;color:rgba(255,255,255,.85)}
 .app-text .btn{margin-top:1.75rem}
+@media (min-width:901px){#belusa .pf-intro{grid-template-columns:14.5rem 1fr}}
+#belusa .pf-where{white-space:nowrap}
+/* Belusa's depth swarm (assets/depth-swarm/, built from depth-swarm/ with `npm run build`). The engine and the
+   AI depth model load the first time her profile opens; its loop runs only while the stage is on screen. */
+.pf-swarm{display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;align-items:center}
+.pf-swarm>*{min-width:0}
+.swarm-box{position:relative;overflow:hidden;touch-action:pan-y;aspect-ratio:5/4;border-radius:1rem;background:#050506;box-shadow:0 1.5rem 3rem -1rem rgba(0,0,0,.7)}
+.swarm-box::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+.swarm-ui{display:flex;align-items:center;gap:1rem;margin-top:1rem;font-size:.75rem;color:var(--foreground-dim)}
+.swarm-ui b{color:#fff;font-weight:500}
+.swarm-status{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.swarm-next{display:inline-flex;align-items:center;gap:.375rem;padding:.375rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;font:inherit;cursor:pointer}
+.swarm-next:hover{background:rgba(255,255,255,.1)}
+.swarm-next svg{width:.875rem;height:.875rem}
+.app-text .swarm-hint{white-space:normal;margin-top:1rem;font-size:.75rem;line-height:1.125rem;color:var(--foreground-dim)}
+
 .pf-end{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.75rem 2.5rem;border-top:1px solid rgba(255,255,255,.07);background:linear-gradient(90deg,rgb(var(--accent-rgb) / .08),transparent 60%)}
 .pf-end p{font-size:1.25rem;line-height:1.75rem;font-weight:500;color:#fff}
 .pf-end p span{display:block;font-size:.9375rem;line-height:1.5rem;font-weight:400;color:var(--foreground-muted)}
@@ -1228,24 +1256,31 @@ html.rm .profile,html.rm .pf-sheet{transition:none}
   .pf-certs{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -2rem;padding:0 2rem;scrollbar-width:none}
   .pf-certs::-webkit-scrollbar{display:none}
   .cert{flex:none;width:19rem;scroll-snap-align:center}
-  .pf-app{grid-template-columns:1fr;gap:1.5rem}
+  .pf-app,.pf-swarm{grid-template-columns:1fr;gap:1.5rem}
   .pf-end{padding:1.5rem 2rem}
 }
 @media (width <= 580px){
   .profile{padding:1rem 0 0}
   .pf-sheet{border-radius:1.25rem 1.25rem 0 0;min-height:calc(100% - 1rem)}
-  .pf-cover{height:7rem}
-  .pf-cover span{left:1.25rem;top:1.125rem}
-  .pf-cover svg{right:1.5rem;width:8rem;height:8rem}
-  .pf-intro{padding:0 1.25rem 1.75rem}
-  .pf-side{flex-direction:column;align-items:flex-start;gap:1rem;margin-top:-3.75rem}
-  .pf-avatar{width:7.5rem;height:7.5rem}
-  .pf-facts{flex-direction:row;flex-wrap:wrap;gap:.75rem 1.25rem}
-  .pf-text h2{font-size:2rem;line-height:2.5rem}
-  .pf-lead{font-size:1.25rem;line-height:1.75rem}
+  /* phones: a compact header (photo with name and role beside it) so the certificates show on opening */
+  .pf-cover{height:4.75rem}
+  .pf-cover span{left:1.25rem;top:.875rem}
+  .pf-cover svg{right:4.5rem;bottom:-2.25rem;width:6rem;height:6rem}
+  .pf-intro{grid-template-columns:auto 1fr;grid-template-areas:"av name" "av role" "facts facts" "lead lead" "act act";column-gap:1rem;row-gap:0;padding:0 1.25rem 1.5rem}
+  .pf-side,.pf-text{display:contents}
+  .pf-avatar{grid-area:av;width:5.75rem;height:5.75rem;margin-top:-2.5rem;padding:.25rem}
+  .pf-avatar img{border-width:.1875rem}
+  .pf-avatar i{right:.375rem;bottom:.375rem;width:.875rem;height:.875rem;border-width:.15rem}
+  .pf-text h2{grid-area:name;align-self:end;padding-top:.5rem;font-size:1.75rem;line-height:2.25rem}
+  .pf-role{grid-area:role;align-self:start;margin-top:.125rem;font-size:.75rem;line-height:1.125rem}
+  .pf-facts{grid-area:facts;flex-direction:row;flex-wrap:wrap;gap:.75rem 1.25rem;margin-top:1rem;padding:0}
+  .pf-lead{grid-area:lead;margin-top:1rem;font-size:1.125rem;line-height:1.625rem}
+  .pf-actions{grid-area:act;margin-top:1.25rem}
+  .pf-head{margin-bottom:1rem}
+  .swarm-box{aspect-ratio:1}
   .pf-high{grid-template-columns:1fr}
   .pf-actions .btn{width:100%}
-  .pf-sec{padding:1.75rem 1.25rem}
+  .pf-sec{padding:1.5rem 1.25rem}
   .pf-certs{margin:0 -1.25rem;padding:0 1.25rem}
   .cert{width:17rem}
   .pf-end{flex-direction:column;align-items:stretch;padding:1.5rem 1.25rem 2rem}
@@ -1364,6 +1399,8 @@ html:not(.js) .ap-bar{scale:1}
             <div class="fd-photo"><img src="assets/team/belusa.webp" alt="Belusa T., partner" width="1199" height="1312" style="--z:1.12;--ox:50%;--oy:12%" fetchpriority="high"></div>
             <figcaption><b>Belusa T.</b><small class="mono">partner</small></figcaption>
             <i class="fd-sheen"></i>
+            <span class="fd-cue mono" aria-hidden="true">profile<svg viewBox="0 0 16 16"><use href="#arrow"/></svg></span>
+            <a class="fd-hit" href="#belusa" aria-label="Open Belusa T.'s profile" aria-haspopup="dialog" data-cursor-label="profile"></a>
           </figure>
         </div>
       </div>
@@ -1857,12 +1894,10 @@ html:not(.js) .ap-bar{scale:1}
       </div>
       <div class="pf-text">
         <h2 id="pf-name">Paul V.</h2>
-        <p class="pf-role">Founder of Studio · UI consultant &amp; app builder</p>
-        <p class="pf-meta mono">surrey business school graduate · google ai certificates</p>
+        <p class="pf-role mono">founder of studio · ui consultant &amp; app builder</p>
         <p class="pf-lead">I design websites that turn visitors into <em>booked calls.</em></p>
         <div class="pf-actions">
           <a class="btn btn-lime btn-lg" href="#contact" data-lime>Book a call with Paul</a>
-          <a class="btn btn-glass btn-lg" href="https://signalai.ai.studio" target="_blank" rel="noopener" data-glass>Try Signal A.I<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
     </header>
@@ -1871,14 +1906,14 @@ html:not(.js) .ap-bar{scale:1}
       <div class="pf-head">
         <span class="mono">credentials</span>
         <h3 id="pf-certs-h">Licenses &amp; certifications</h3>
-        <p>Three AI courses authorized by Google and completed on Coursera. Each certificate can be checked on Coursera's own site.</p>
+        <p>Three AI certificates from Google.</p>
       </div>
       <ul class="pf-certs">
         <li class="cert" style="--d:0s">
           <div class="cert-stage">
             <div class="cert-float"><div class="cert-card" data-tilt="12">
               <div class="cert-face">
-                <img src="assets/certs/google-ai-app-building.webp" alt="Google AI for App Building course certificate, completed on Coursera on Dec 14, 2026" width="1200" height="920" loading="lazy">
+                <img src="assets/certs/google-ai-app-building.webp" alt="Google AI for App Building certificate, issued Dec 14, 2026" width="1200" height="920" loading="lazy">
               </div>
               <i class="pf-glare"></i>
               <span class="cert-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Google</span>
@@ -1886,15 +1921,15 @@ html:not(.js) .ap-bar{scale:1}
             <i class="pf-shadow"></i>
           </div>
           <div class="cert-meta">
-            <b>AI for App Building</b><span>Google · Coursera · <time datetime="2026-12-14">issued Dec 2026</time></span>
-            <a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/32TV5HC4LUC0" target="_blank" rel="noopener" aria-label="Verify the AI for App Building certificate on Coursera">Verify credential<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <b>AI for App Building</b><span>Google · <time datetime="2026-12-14">issued Dec 2026</time></span>
+            <a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/32TV5HC4LUC0" target="_blank" rel="noopener" aria-label="Verify the AI for App Building certificate">Verify credential<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </li>
         <li class="cert" style="--d:-2s">
           <div class="cert-stage">
             <div class="cert-float"><div class="cert-card" data-tilt="12">
               <div class="cert-face">
-                <img src="assets/certs/google-ai-writing-communicating.webp" alt="Google AI for Writing and Communicating course certificate, completed on Coursera on Nov 19, 2026" width="1200" height="920" loading="lazy">
+                <img src="assets/certs/google-ai-writing-communicating.webp" alt="Google AI for Writing and Communicating certificate, issued Nov 19, 2026" width="1200" height="920" loading="lazy">
               </div>
               <i class="pf-glare"></i>
               <span class="cert-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Google</span>
@@ -1902,15 +1937,15 @@ html:not(.js) .ap-bar{scale:1}
             <i class="pf-shadow"></i>
           </div>
           <div class="cert-meta">
-            <b>AI for Writing and Communicating</b><span>Google · Coursera · <time datetime="2026-11-19">issued Nov 2026</time></span>
-            <a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/CYE4AXBMLENS" target="_blank" rel="noopener" aria-label="Verify the AI for Writing and Communicating certificate on Coursera">Verify credential<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <b>AI for Writing and Communicating</b><span>Google · <time datetime="2026-11-19">issued Nov 2026</time></span>
+            <a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/CYE4AXBMLENS" target="_blank" rel="noopener" aria-label="Verify the AI for Writing and Communicating certificate">Verify credential<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </li>
         <li class="cert" style="--d:-4s">
           <div class="cert-stage">
             <div class="cert-float"><div class="cert-card" data-tilt="12">
               <div class="cert-face">
-                <img src="assets/certs/google-ai-research-insights.webp" alt="Google AI for Research and Insights course certificate, completed on Coursera on Sep 29, 2026" width="1200" height="920" loading="lazy">
+                <img src="assets/certs/google-ai-research-insights.webp" alt="Google AI for Research and Insights certificate, issued Sep 29, 2026" width="1200" height="920" loading="lazy">
               </div>
               <i class="pf-glare"></i>
               <span class="cert-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Google</span>
@@ -1918,8 +1953,8 @@ html:not(.js) .ap-bar{scale:1}
             <i class="pf-shadow"></i>
           </div>
           <div class="cert-meta">
-            <b>AI for Research and Insights</b><span>Google · Coursera · <time datetime="2026-09-29">issued Sep 2026</time></span>
-            <a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/NRRDAF0S1U44" target="_blank" rel="noopener" aria-label="Verify the AI for Research and Insights certificate on Coursera">Verify credential<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <b>AI for Research and Insights</b><span>Google · <time datetime="2026-09-29">issued Sep 2026</time></span>
+            <a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/NRRDAF0S1U44" target="_blank" rel="noopener" aria-label="Verify the AI for Research and Insights certificate">Verify credential<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </li>
       </ul>
@@ -1968,6 +2003,76 @@ html:not(.js) .ap-bar{scale:1}
 
     <div class="pf-end">
       <p>Have a project in mind?<span>Tell me about your business and I'll reply within 24 hours.</span></p>
+      <a class="btn btn-lime btn-lg" href="#contact" data-lime>Book a call</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- BELUSA'S PROFILE — opens from her photo in the hero, or any link to #belusa. Same parts as Paul's.
+     Featured work is the depth swarm: the engine in assets/depth-swarm/ is built from depth-swarm/ (npm run build). -->
+<dialog class="profile" id="belusa" aria-labelledby="pb-name" data-lenis-prevent>
+  <div class="pf-sheet" tabindex="-1" autofocus>
+    <button class="pf-close" type="button" aria-label="Close profile"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <div class="pf-cover" aria-hidden="true"><span class="mono">studio / partner</span><svg viewBox="0 0 28 28"><use href="#glyph"/></svg></div>
+
+    <header class="pf-intro">
+      <div class="pf-side">
+        <div class="pf-avatar"><img src="assets/profile/belusa.webp" alt="Belusa T." width="360" height="360" loading="lazy"><i title="Taking new projects"></i></div>
+        <ul class="pf-facts">
+          <li><span class="pf-logo"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#glyph"/></svg></span><span><b>Studio</b><small>Partner</small></span></li>
+          <li><span class="pf-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9zm4 2.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.8M22 9v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Otis College of Art and Design</b><small class="pf-where"><img class="flag" src="assets/profile/flag-us.svg" alt="" width="18" height="9">Los Angeles, United States</small></span></li>
+        </ul>
+      </div>
+      <div class="pf-text">
+        <h2 id="pb-name">Belusa T.</h2>
+        <p class="pf-role mono">partner at studio · visual &amp; web designer</p>
+        <p class="pf-lead">I give your business a look customers <em>trust.</em></p>
+        <div class="pf-actions">
+          <a class="btn btn-lime btn-lg" href="#contact" data-lime>Book a call with Belusa</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="pf-sec" aria-labelledby="pb-work-h">
+      <div class="pf-head">
+        <span class="mono">featured</span>
+        <h3 id="pb-work-h">Featured work</h3>
+      </div>
+      <div class="pf-swarm">
+        <div class="swarm">
+          <div class="swarm-box" role="img" aria-label="Depth swarm: a picture rebuilt as a 3D cloud of glowing points"></div>
+          <div class="swarm-ui mono">
+            <span class="swarm-status">depth swarm</span>
+            <span><b class="swarm-count">01</b> / 02</span>
+            <button class="swarm-next" type="button">Next<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="app-text">
+          <h4>Depth swarm</h4>
+          <p class="app-sub mono">webgl2 · ai depth in the browser</p>
+          <p>Every picture becomes a 3D cloud of points. An AI depth model, running right in your browser, works out what is near and what is far; the points gather into the picture, drift, and part softly around your cursor. The next picture melts in from the last.</p>
+          <ul class="app-feats"><li>Raw WebGL2</li><li>AI depth model</li><li>Up to 131k points</li></ul>
+          <p class="swarm-hint mono">Move across it to part the points. Space or → for the next picture.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pf-sec pf-about" aria-labelledby="pb-about-h">
+      <div class="pf-head">
+        <span class="mono">about</span>
+        <h3 id="pb-about-h">About Belusa</h3>
+      </div>
+      <p class="pf-body">I studied design at Otis College of Art and Design in Los Angeles. As a partner at Studio, I shape how every site looks: colour, type, imagery and layout, so your business feels established before a visitor reads a word. You work with me directly, from the first sketch to launch day.</p>
+      <ul class="pf-high">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9zm4 2.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Otis College of Art and Design</b><small class="pf-where"><img class="flag" src="assets/profile/flag-us.svg" alt="" width="18" height="9">Los Angeles, United States · design</small></span></li>
+        <li><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#glyph"/></svg><span><b>Partner at Studio</b><small>Leads design on every project</small></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-1.2-1-1.5-1-2.5s.8-1.5 1.8-1.5H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg><span><b>Visual design</b><small>Colour, type and layout</small></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>Brand &amp; web design</b><small>Sites that look as good as the business</small></span></li>
+      </ul>
+    </section>
+
+    <div class="pf-end">
+      <p>Want a site that looks the part?<span>Tell me about your business and I'll reply within 24 hours.</span></p>
       <a class="btn btn-lime btn-lg" href="#contact" data-lime>Book a call</a>
     </div>
   </div>
@@ -3905,17 +4010,18 @@ function initPalette() {
 }
 
 /* =====================================================================
-   PAUL'S PROFILE — a dialog over the page, opened from his hero photo or any link to #paul.
+   FOUNDER PROFILES — dialogs over the page (#paul, #belusa), opened from the hero photos or any link to them.
    While it is open the page underneath rests (Lenis, the stream, every ambient loop); the address
    shows #paul so the profile can be shared, and goes back when it closes.
    ===================================================================== */
-function initProfile() {
-  const dlg = $('#paul'); if (!dlg || typeof dlg.showModal !== 'function') return;
-  const sheet = $('.pf-sheet', dlg);
+function initProfile() { $$('dialog.profile').forEach(setupProfile); }
+function setupProfile(dlg) {
+  if (typeof dlg.showModal !== 'function') return;
+  const sheet = $('.pf-sheet', dlg), tag = '#' + dlg.id;
   let open = false, timer = 0;
   const setHash = want => {
-    if ((location.hash === '#paul') === want) return;
-    history.replaceState(history.state, '', location.pathname + location.search + (want ? '#paul' : ''));
+    if ((location.hash === tag) === want) return;
+    history.replaceState(history.state, '', location.pathname + location.search + (want ? tag : ''));
   };
   const rest = on => {
     ambientHold = on; root.toggleAttribute('data-profile', on);
@@ -3942,8 +4048,8 @@ function initProfile() {
   dlg.addEventListener('close', () => hide(true));                       // closed some other way: put the page back
   $('.pf-close', dlg).addEventListener('click', () => hide());
   dlg.addEventListener('click', e => { if (!sheet.contains(e.target)) hide(); });   // the dimmed area around the sheet
-  addEventListener('hashchange', () => { if (location.hash === '#paul') show(); });
-  if (location.hash === '#paul') on('release', show);                   // arriving from the blog byline
+  addEventListener('hashchange', () => { if (location.hash === tag) show(); });
+  if (location.hash === tag) on('release', show);                       // arriving from a shared link or a blog byline
 
   /* certificates and the app card: tilt toward the mouse, lift, and catch the light (like the LiraPay card) */
   if (RM || !FINE.matches) return;
@@ -3968,6 +4074,43 @@ function initProfile() {
 }
 
 /* =====================================================================
+   BELUSA'S DEPTH SWARM — the engine (assets/depth-swarm/engine.js, built from depth-swarm/) is fetched the first
+   time her profile opens, never before. It pauses itself whenever the stage is off screen (profile closed,
+   scrolled away, tab hidden). Space / → or the Next button turn the picture while the profile is open.
+   ===================================================================== */
+function initSwarm() {
+  const box = $('.swarm-box'); if (!box) return;
+  const dlg = box.closest('dialog'), ui = box.parentElement;
+  const status = $('.swarm-status', ui), count = $('.swarm-count', ui);
+  const PICTURES = ['assets/depth-swarm/glass-head.webp', 'assets/depth-swarm/orbs.webp'];
+  let engine = null, starting = false;
+  const say = st => {
+    status.textContent = st.depth === 'downloading' ? `depth model · loading ${Math.round(st.progress * 100)}%`
+      : st.depth === 'estimating' ? 'depth model · reading the picture'
+      : st.depth === 'model' ? 'ai depth · model'
+      : st.depth === 'fallback' ? 'brightness depth · model offline'
+      : 'brightness depth';
+  };
+  const start = async () => {
+    if (engine || starting) return; starting = true;
+    try {
+      const { DepthSwarmEngine, SETTINGS } = await import('./assets/depth-swarm/engine.js');
+      engine = new DepthSwarmEngine(box, { settings: SETTINGS, onStatus: say, onPicture: i => { count.textContent = String(i + 1).padStart(2, '0'); } });
+      await engine.setPictures(PICTURES);
+    } catch (e) { status.textContent = 'needs WebGL2, not available here'; console.warn('[swarm]', e); }
+  };
+  new MutationObserver(() => { if (dlg.open) start(); }).observe(dlg, { attributes: true, attributeFilter: ['open'] });
+  if (dlg.open) start();
+  $('.swarm-next', ui).addEventListener('click', () => engine?.next());
+  addEventListener('keydown', e => {
+    if (!dlg.open || !engine) return;
+    const el = e.target;
+    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(el.tagName))) return;
+    if (e.code === 'Space' || e.key === 'ArrowRight') { e.preventDefault(); engine.next(); }
+  });
+}
+
+/* =====================================================================
    BOOT
    ===================================================================== */
 const safe = (name, fn) => { try { fn(); } catch (e) { console.error(`[${name}]`, e); } };
@@ -3982,6 +4125,7 @@ safe('logo-open', initLogoOpen);
 safe('hero', initHero);
 safe('founders', initFounders);
 safe('profile', initProfile);
+safe('swarm', initSwarm);
 safe('breath', initBreath);
 safe('work', initWork);
 safe('services', initServices);

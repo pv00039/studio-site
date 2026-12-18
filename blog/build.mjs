@@ -23,7 +23,7 @@ const DEFAULT_AUTHOR = 'Paul V.';
 const AUTHORS = {
   // profile: where the byline links (a page or #section of the main site); leave it out for no link
   'Paul V.': { role: 'Founder', photo: 'assets/team/paul-avatar.webp', profile: '#paul' },
-  'Belusa T.': { role: 'Partner', photo: 'assets/team/belusa-avatar.webp' },
+  'Belusa T.': { role: 'Partner', photo: 'assets/team/belusa-avatar.webp', profile: '#belusa' },
 };
 const BLOG_TITLE = 'Web Design Blog for US Business Owners';
 const BLOG_DESCRIPTION = 'Straight answers on website costs, platforms, timelines and conversion, from a two-person web design studio working with businesses across the US.';

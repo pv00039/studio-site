@@ -18,7 +18,9 @@ The design is based on the [getlayers.ai](https://getlayers.ai/templates) "Relay
 8. **Footer** with a free video-audit form
 9. **SEO copy** for US search: services, industries, how pricing works and a 10-question FAQ, plus matching structured data (JSON-LD) in `<head>`
 
-**Paul's profile** opens when someone clicks his photo in the hero. It's a LinkedIn-style panel with his pitch, his three Google AI course certificates as floating 3D cards with "Verify credential" links to Coursera, and his app Signal A.I. To add another certificate, copy one `<li class="cert">` block in `index.html` (search `PAUL'S PROFILE`) and swap its picture (in `assets/certs/`), name, date and verify address. You can link straight to it with `#paul`; the blog byline does this. While it's open, the 3D background and every looping animation underneath pause.
+**Paul's profile** opens when someone clicks his photo in the hero. It's a LinkedIn-style panel with his pitch, his three Google AI course certificates as floating 3D cards with "Verify credential" links, and his app Signal A.I. To add another certificate, copy one `<li class="cert">` block in `index.html` (search `PAUL'S PROFILE`) and swap its picture (in `assets/certs/`), name, date and verify address. You can link straight to it with `#paul`; the blog byline does this. While it's open, the 3D background and every looping animation underneath pause.
+
+**Belusa's profile** works the same way (her hero photo, or any link to `#belusa`). Its featured work is the depth swarm: two pictures (`assets/depth-swarm/*.webp`) turned into 3D point clouds by an AI depth model that runs in the visitor's browser (raw WebGL2 + onnxruntime-web). Its source is in `depth-swarm/` (the 8 engine files are kept verbatim); after changing it, run `npm install` once and then `npm run build` in that folder, which writes `assets/depth-swarm/`. The engine loads only when her profile opens; the 27 MB depth model is downloaded from Hugging Face on first use and cached by the browser.
 
 The **blog** lives at `/blog/`. Each article is its own fast, static page, with no 3D background and no animation.
 

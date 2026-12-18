@@ -1,0 +1,16 @@
+{
+  "name": "studio-depth-swarm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/entry.ts --bundle --format=esm --target=es2022 --minify --outfile=../assets/depth-swarm/engine.js && esbuild src/lib/depth-swarm/depth.worker.ts --bundle --format=esm --target=es2022 --minify --outfile=../assets/depth-swarm/depth.worker.js && node -e \"require('fs').copyFileSync('node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm','../assets/depth-swarm/ort-wasm-simd-threaded.wasm')\"",
+    "check": "tsc -p ."
+  },
+  "dependencies": {
+    "onnxruntime-web": "^1.31.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "5.9"
+  }
+}
