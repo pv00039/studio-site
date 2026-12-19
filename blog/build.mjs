@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 /* ---------- settings ---------- */
 const SITE_URL = 'https://vibio-tech.com';   // no trailing slash
 const SITE_NAME = 'Vibio Tech';
-const INDEXABLE = false;   // false = pages ask search engines not to index them, like the main page does now. Set true at launch.
+const INDEXABLE = true;   // false = pages ask search engines not to index them
 const DEFAULT_AUTHOR = 'Paul V.';
 const AUTHORS = {
   // profile: where the byline links (a page or #section of the main site); leave it out for no link

@@ -89,7 +89,7 @@ Notes:
 - [ ] **"booking february / 2 slots left"** in the hero and nav.
 - [ ] **Audit form**: it only shows "Sent" and does not send anything yet. Connect it to a form backend or email tool.
 - [ ] **Social and legal links** in the footer, and "Your City" in the legal line.
-- [ ] **Search engines**: remove the `<meta name="robots" content="noindex, nofollow">` line once the content is real. Until then, Google won't index the page or its SEO copy. For the blog, set `INDEXABLE = true` in `blog/build.mjs` and rebuild.
+- [x] **Search engines**: every page can be indexed (no `noindex` tags; `INDEXABLE = true` in `blog/build.mjs`). The sitemap is at `/sitemap.xml`; submit it in Google Search Console.
 - [x] **Own domain**: vibio-tech.com (registered at Hostinger). `SITE_URL` in `blog/build.mjs`, `robots.txt` and the legal pages' canonical links use it.
 - [ ] **First article**: `blog/posts/how-much-does-a-small-business-website-cost.md` quotes your three plans and the "reply within 24 hours" promise. Update it if the plans change.
 
