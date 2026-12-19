@@ -6,7 +6,7 @@
 /* Preload gate — runs before any stylesheet. Crawlers / lab runs / reduced motion open the page at once. */
 (function(){var d=document.documentElement,u=navigator.userAgent,rm=matchMedia("(prefers-reduced-motion: reduce)").matches,bot=/lighthouse|googlebot|pagespeed|headlesschrome|gtmetrix|pingdom|bingbot|yandexbot/i.test(u);
 d.className+=" js"+(rm?" rm":"")+(bot?" bot":"");if(!rm&&!bot)d.dataset.preload="";
-try{var q=new URLSearchParams(location.search).get("palette"),p=q||localStorage.getItem("studio.palette");if(p)d.dataset.palette=p}catch(e){}
+var p;try{p=new URLSearchParams(location.search).get("palette")||localStorage.getItem("studio.palette")}catch(e){}d.dataset.palette=/^(lime|mint|ember)$/.test(p)?p:"mint";
 function bail(){if(window.__ready)return;d.classList.add("rm");d.removeAttribute("data-preload");d.removeAttribute("data-preload-closing")}
 document.addEventListener("DOMContentLoaded",function(){setTimeout(bail,2500)});setTimeout(bail,12000)})();
 </script>
@@ -241,8 +241,8 @@ document.addEventListener("DOMContentLoaded",function(){setTimeout(bail,2500)});
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=Fragment+Mono&display=swap">
 <style>
 /* =====================================================================
-   TOKENS — the palette lives in the first block. The switcher (bottom
-   left) swaps html[data-palette]; pick one and delete the others.
+   TOKENS — the fluorescent (lime) colours live in the first block; mint and
+   ember (orange) override them via html[data-palette]. Mint is the default.
    ===================================================================== */
 :root{
   --accent-rgb:200 247 81;      /* lime — the template's own */
@@ -276,11 +276,8 @@ document.addEventListener("DOMContentLoaded",function(){setTimeout(bail,2500)});
   --hero-extra:max(0px, calc(100svh - var(--nav-h) - var(--hero-frame)));
   --plate-h:34.5rem;
 }
-html[data-palette="cobalt"]{--accent-rgb:92 140 255;--accent-soft:#cfdcff;--accent-hi:#aec4ff;--accent-lo:#3d63d9;--accent-marker:#80a6ff;--on-accent-rgb:5 9 24;--alt-rgb:178 122 255;--aura-rgb:72 214 255;--stream-deep:#152a66}
 html[data-palette="ember"]{--accent-rgb:255 106 61;--accent-soft:#ffd5c4;--accent-hi:#ffb595;--accent-lo:#d9461d;--accent-marker:#ff8b5e;--on-accent-rgb:20 6 2;--alt-rgb:255 196 70;--aura-rgb:255 72 140;--stream-deep:#5e1c08}
-html[data-palette="violet"]{--accent-rgb:172 142 255;--accent-soft:#e4dbff;--accent-hi:#cdbcff;--accent-lo:#7b5ce0;--accent-marker:#bba3ff;--on-accent-rgb:12 7 24;--alt-rgb:255 122 212;--aura-rgb:88 160 255;--stream-deep:#30206e}
 html[data-palette="mint"]{--accent-rgb:94 242 196;--accent-soft:#cbfff0;--accent-hi:#a8fbe3;--accent-lo:#2dbd92;--accent-marker:#7cf5d0;--on-accent-rgb:3 18 13;--alt-rgb:92 170 255;--aura-rgb:140 118 255;--stream-deep:#0b4b3b}
-html[data-palette="pearl"]{--accent-rgb:238 236 230;--accent-soft:#ffffff;--accent-hi:#ffffff;--accent-lo:#b9b6ad;--accent-marker:#f4f2ec;--on-accent-rgb:10 10 10;--alt-rgb:150 170 255;--aura-rgb:255 190 150;--stream-deep:#3a3a40}
 
 @media (width <= 1200px){:root{--page-width:64rem;--page-inset:3rem;--section-gap:4rem;--type-section-title:2.25rem;--type-section-title-accent:2.5rem;--line-section-title:3.125rem;--plate-h:33rem;--hero-frame:46.5rem}}
 @media (width <= 900px){:root{--page-width:48rem;--page-inset:2.5rem;--section-gap:3.5rem;--type-section-title:1.875rem;--type-section-title-accent:2rem;--line-section-title:2.625rem;--nav-h:4rem;--hero-frame:62.5rem}}
@@ -1234,16 +1231,12 @@ html[data-profile] .cursor{visibility:hidden}
 /* Featured work (in #work): the Mirror Hall (assets/showcase/hall.js, loaded when the section comes near). A ring of
    project cards over black reflective water; the HUD uses the website's own type (Inter, like the section titles, and Fragment Mono). */
 /* soft edges: the black hall melts into the page on all four sides instead of ending in a hard box */
-.hall{position:relative;margin-top:3rem;height:clamp(32rem,82vh,52rem);overflow:hidden;background:#000;isolation:isolate;-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 86%,transparent);mask-composite:intersect}
+.hall{position:relative;width:100vw;margin:3rem 0 0 calc(50% - 50vw);height:max(30rem,calc(100svh - var(--nav-h)));overflow:hidden;background:#000;isolation:isolate;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent)}
 .hall-c{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline:none}
 .hall-c.-dragging{cursor:grabbing}
 .hall-c:focus-visible{outline:2px solid rgba(127,216,255,.6);outline-offset:-2px}
 .hall-hud{position:absolute;inset:0;z-index:3;pointer-events:none;font-family:var(--font-sans);color:#eaf1fb;--hall-accent:#7fd8ff}
 .hall-vig{position:absolute;inset:0;background:radial-gradient(130% 90% at 50% 42%,transparent 52%,rgba(2,4,9,.55) 100%),linear-gradient(to bottom,rgba(2,4,9,.42) 0%,transparent 20%,transparent 62%,rgba(2,4,9,.62) 100%)}
-.hall-frame{position:absolute;inset:clamp(14px,2.4vh,26px);border:1px solid rgba(160,200,255,.11);border-radius:3px;box-shadow:inset 0 0 60px rgba(3,6,14,.5)}
-.hall-frame::before,.hall-frame::after{content:'';position:absolute;width:9px;height:9px;border:1px solid rgba(180,214,255,.5)}
-.hall-frame::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
-.hall-frame::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
 .hall-focus{position:absolute;bottom:clamp(34px,7vh,74px);left:50%;width:92%;display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center}
 .hall-counter{display:flex;align-items:baseline;gap:7px;font:400 12px/1 var(--font-mono);letter-spacing:.16em}
 .hall-counter b{color:var(--hall-accent);font-weight:400;font-size:14px;text-shadow:0 0 16px rgba(127,216,255,.5)}
@@ -1268,8 +1261,6 @@ html[data-profile] .cursor{visibility:hidden}
 .hall.-ready .hall-focus{opacity:1;transform:translateX(-50%) translateY(0)}
 .hall.-ready .hall-hint{opacity:1}
 .hall.-nudged .hall-hint{opacity:0!important}
-.hall-frame{opacity:0;transition:opacity 1.6s ease}
-.hall.-ready .hall-frame{opacity:1}
 @media (max-width:620px){.hall-hint{display:none}.hall-focus{bottom:clamp(26px,5vh,40px)}}
 .hall-list{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
@@ -1319,7 +1310,7 @@ html.rm .profile,html.rm .pf-sheet{transition:none}
   .pf-actions{grid-area:act;margin-top:1.25rem}
   .pf-head{margin-bottom:1rem}
   .swarm-box{aspect-ratio:1}
-  .hall{height:auto;aspect-ratio:4/5;margin-top:2rem}
+  .hall{margin-top:2rem}
   .pf-high{grid-template-columns:1fr}
   .pf-actions .btn{width:100%}
   .pf-sec{padding:1.5rem 1.25rem}
@@ -1329,13 +1320,14 @@ html.rm .profile,html.rm .pf-sheet{transition:none}
   .pf-end .btn{width:100%}
 }
 
-/* ===================== palette switcher (dev tool — delete before launch) ===================== */
+/* ===================== colour choice (bottom left, for every visitor) ===================== */
 .palette{position:fixed;left:12px;bottom:12px;z-index:45;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(10,11,12,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 22px -4px rgba(0,0,0,.6);font-family:var(--font-mono);font-size:11px;line-height:16px;color:var(--foreground-muted)}
 html[data-preload] .palette{opacity:0}
 .palette button{width:18px;height:18px;border-radius:50%;background:var(--sw);box-shadow:0 0 0 1px rgba(255,255,255,.15);transition:box-shadow .15s,scale .15s}
 .palette button:hover{scale:1.15}
 .palette button[aria-pressed="true"]{box-shadow:0 0 0 2px #000,0 0 0 3px #fff}
-.palette .pal-name{min-width:44px;color:#fff}
+.palette .pal-say{color:rgba(255,255,255,.78);margin-right:2px}.palette .pal-short{display:none}
+@media (width <= 580px){.palette .pal-long{display:none}.palette .pal-short{display:inline}}
 
 /* fixes & no-JS fallbacks */
 html:not(.js) .btn-lime{background:var(--accent)}
@@ -1480,7 +1472,6 @@ html:not(.js) .ap-bar{scale:1}
           <canvas class="hall-c" tabindex="0" aria-label="Featured work: project cards standing over dark water. Drag, or use the arrow keys, to turn the ring."></canvas>
           <div class="hall-hud">
             <div class="hall-vig"></div>
-            <div class="hall-frame"></div>
             <div class="hall-focus">
               <div class="hall-counter" aria-hidden="true"><b class="hall-num">01</b><i>/</i><span class="hall-total">04</span></div>
               <div class="hall-name" aria-hidden="true">Signal A.I</div>
@@ -2093,15 +2084,12 @@ html:not(.js) .ap-bar{scale:1}
   </div>
 </dialog>
 
-<!-- DEV TOOL — palette switcher. Delete this block (and the PALETTES list in the script) once the colours are picked. -->
-<div class="palette" role="group" aria-label="Try a palette">
-  <span>palette</span><span class="pal-name">lime</span>
-  <button type="button" data-pal="" style="--sw:#c8f751" aria-label="Lime"></button>
-  <button type="button" data-pal="cobalt" style="--sw:#5c8cff" aria-label="Cobalt"></button>
-  <button type="button" data-pal="ember" style="--sw:#ff6a3d" aria-label="Ember"></button>
-  <button type="button" data-pal="violet" style="--sw:#ac8eff" aria-label="Violet"></button>
-  <button type="button" data-pal="mint" style="--sw:#5ef2c4" aria-label="Mint"></button>
-  <button type="button" data-pal="pearl" style="--sw:#eeece6" aria-label="Pearl"></button>
+<!-- Colour choice for visitors: mint by default; the pick is remembered (localStorage "studio.palette") and the blog and legal pages follow it -->
+<div class="palette" role="group" aria-label="Choose how you'd like to see our website">
+  <span class="pal-say"><span class="pal-long">Choose how you'd like to see our site</span><span class="pal-short">Pick a colour</span></span>
+  <button type="button" data-pal="lime" style="--sw:#c8f751" aria-label="Fluorescent" title="Fluorescent"></button>
+  <button type="button" data-pal="mint" style="--sw:#5ef2c4" aria-label="Mint" title="Mint"></button>
+  <button type="button" data-pal="ember" style="--sw:#ff6a3d" aria-label="Orange" title="Orange"></button>
 </div>
 <script type="module">
 /* =====================================================================
@@ -2112,7 +2100,6 @@ const RM = root.classList.contains('rm') || root.classList.contains('bot');   //
 const BOT = root.classList.contains('bot');
 const FINE = matchMedia('(hover: hover) and (pointer: fine)');
 const COARSE = matchMedia('(hover: none) and (pointer: coarse)');
-const PALETTES = { '': 'lime', cobalt: 'cobalt', ember: 'ember', violet: 'violet', mint: 'mint', pearl: 'pearl' };
 
 /* ---------- tiny helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -4007,21 +3994,20 @@ function initFooter() {
 }
 
 /* =====================================================================
-   PALETTE SWITCHER (dev tool — delete with its markup once picked)
+   COLOUR CHOICE — fluorescent (lime), mint (default) or orange (ember); remembered per visitor
    ===================================================================== */
 function initPalette() {
   const box = $('.palette'); if (!box) return;
-  const name = $('.pal-name', box), btns = $$('button', box);
+  const btns = $$('button', box);
   const apply = (p, save = true) => {
-    if (p) root.dataset.palette = p; else delete root.dataset.palette;
+    root.dataset.palette = p;   // "lime" has no block of its own: it is the :root colours
     btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pal === p)));
-    name.textContent = PALETTES[p] || p;
     if (save) { try { localStorage.setItem('studio.palette', p); } catch (e) { /* private mode */ } }
     stream && stream.setColors();
     emit('palette');
   };
   btns.forEach(b => b.addEventListener('click', () => apply(b.dataset.pal)));
-  apply(root.dataset.palette || '', false);
+  apply(root.dataset.palette || 'mint', false);
 }
 
 /* =====================================================================

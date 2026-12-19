@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex, nofollow"><!-- placeholder content: remove this line at launch -->
 <link rel="canonical" href="https://pv00039.github.io/studio-site/terms/">
 <meta name="theme-color" content="#000000">
-<script>try{var p=new URLSearchParams(location.search).get("palette")||localStorage.getItem("studio.palette");if(p)document.documentElement.dataset.palette=p}catch(e){}</script>
+<script>var p;try{p=new URLSearchParams(location.search).get("palette")||localStorage.getItem("studio.palette")}catch(e){}document.documentElement.dataset.palette=/^(lime|mint|ember)$/.test(p)?p:"mint"</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=Fragment+Mono&display=swap">

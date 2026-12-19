@@ -38,13 +38,11 @@ then open http://localhost:5178. Three.js and Lenis load from a CDN, so you need
 
 ## Trying colours
 
-A palette switcher sits at the bottom left: lime, cobalt, ember, violet, mint and pearl. The page remembers your last choice. You can also link straight to one:
+Visitors choose the colours at the bottom left ("Choose how you'd like to see our site"): fluorescent (`lime`), mint (`mint`, the default for everyone) or orange (`ember`). The page remembers their choice, and the blog and the legal pages follow it. You can also link straight to one:
 
 ```
-?palette=cobalt
+?palette=ember
 ```
-
-Once a palette is chosen, set it as the default and delete the switcher (search `index.html` for `PALETTES` and `class="palette"`).
 
 ## Graphics load
 

@@ -215,7 +215,7 @@ ${INDEXABLE ? '' : '<meta name="robots" content="noindex, nofollow"><!-- set IND
 <meta property="og:title" content="${attr(title.replace(/ \| [^|]+$/, ''))}">
 <meta property="og:description" content="${attr(description)}">
 ${image ? `<meta property="og:image" content="${attr(image)}">\n` : ''}<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
-<script>try{var p=new URLSearchParams(location.search).get("palette")||localStorage.getItem("studio.palette");if(p)document.documentElement.dataset.palette=p}catch(e){}</script>
+<script>var p;try{p=new URLSearchParams(location.search).get("palette")||localStorage.getItem("studio.palette")}catch(e){}document.documentElement.dataset.palette=/^(lime|mint|ember)$/.test(p)?p:"mint"</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=Fragment+Mono&display=swap">

@@ -33,7 +33,7 @@ export function mountHall(box) {
   }));
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, box.clientWidth > 1100 ? 1.25 : 1.5));
   const DPR = renderer.getPixelRatio();
 
   const scene = new THREE.Scene();
@@ -392,20 +392,23 @@ function makeOverlay() {
   const draw = () => {
     const x = c.getContext('2d'), W = c.width, H = c.height;
     x.clearRect(0, 0, W, H);
-    const g = x.createLinearGradient(0, H * 0.34, 0, H);
+    const g = x.createLinearGradient(0, H * 0.24, 0, H);
     g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.35, 'rgba(0,0,0,.62)'); g.addColorStop(1, 'rgba(0,0,0,.86)');
     x.fillStyle = g; x.fillRect(0, 0, W, H);
     x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-    x.fillStyle = '#ff7ae0'; x.font = '400 30px "Fragment Mono", ui-monospace, monospace';
-    x.letterSpacing = '8px'; x.fillText('YOUR NEXT', W / 2 + 4, H * 0.56); x.letterSpacing = '0px';
-    x.fillStyle = '#fff'; x.font = '600 104px Inter, system-ui, sans-serif';
-    x.fillText('website', W / 2, H * 0.56 + 112);
-    x.font = 'italic 400 100px "Instrument Serif", Georgia, serif';
-    x.fillText('starts here.', W / 2, H * 0.56 + 214);
-    const bw = 330, bh = 78, bx = (W - bw) / 2, by = H * 0.56 + 276;
+    const lines = [
+      ['YOUR NEXT', (z) => `400 ${z}px "Fragment Mono", ui-monospace, monospace`, '#ff7ae0'],
+      ['website', (z) => `600 ${z}px Inter, system-ui, sans-serif`, '#fff'],
+      ['starts here.', (z) => `italic 400 ${z}px "Instrument Serif", Georgia, serif`, '#fff'],
+    ];
+    let size = 104;
+    for (const [txt, font] of lines) { x.font = font(size); size = Math.min(size, Math.floor(size * (W - 56) / x.measureText(txt).width)); }
+    const y0 = H * 0.46, step = size * 1.06;
+    lines.forEach(([txt, font, col], i) => { x.fillStyle = col; x.font = font(size); x.fillText(txt, W / 2, y0 + i * step); });
+    const bw = 360, bh = 84, bx = (W - bw) / 2, by = y0 + 2 * step + 54;
     x.fillStyle = '#ff4fd8'; x.beginPath(); x.roundRect(bx, by, bw, bh, bh / 2); x.fill();
-    x.fillStyle = '#0a0410'; x.font = '600 34px Inter, system-ui, sans-serif';
-    x.fillText('Book a call  →', W / 2, by + bh / 2 + 12);
+    x.fillStyle = '#0a0410'; x.font = '600 38px Inter, system-ui, sans-serif';
+    x.fillText('Book a call  →', W / 2, by + bh / 2 + 13);
     tex.needsUpdate = true;
   };
   draw(); document.fonts?.ready.then(draw);
