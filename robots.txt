@@ -1,5 +1,5 @@
-# Search engines only read this file at the root of a domain, so it starts working once the site has its own domain.
+# Search engines read this file at the root of the domain.
 User-agent: *
 Allow: /
 
-Sitemap: https://pv00039.github.io/studio-site/sitemap.xml
+Sitemap: https://vibio-tech.com/sitemap.xml

@@ -16,7 +16,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /* ---------- settings ---------- */
-const SITE_URL = 'https://pv00039.github.io/studio-site';   // no trailing slash — change this when the site moves to its own domain
+const SITE_URL = 'https://vibio-tech.com';   // no trailing slash
 const SITE_NAME = 'Vibio Tech';
 const INDEXABLE = false;   // false = pages ask search engines not to index them, like the main page does now. Set true at launch.
 const DEFAULT_AUTHOR = 'Paul V.';
@@ -390,7 +390,7 @@ ${[url(`${SITE_URL}/`), url(`${SITE_URL}/blog/`, newest), ...posts.map(p => url(
 </urlset>
 `;
 }
-const robots = () => `# Search engines only read this file at the root of a domain, so it starts working once the site has its own domain.
+const robots = () => `# Search engines read this file at the root of the domain.
 User-agent: *
 Allow: /
 

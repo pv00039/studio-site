@@ -2,7 +2,7 @@
 
 An immersive, single-page website for a two-person web-design studio, built to turn first visits into booked calls. It is a work in progress: the name, colours, project shots and some numbers are still placeholders.
 
-**Live preview:** https://pv00039.github.io/studio-site/
+**Live site:** https://vibio-tech.com/ (GitHub Pages with a custom domain: the `CNAME` file holds the domain; DNS is at Hostinger)
 
 The design is based on the [getlayers.ai](https://getlayers.ai/templates) "Relay" template, with a portfolio, founder photos and US-focused SEO copy added.
 
@@ -90,7 +90,7 @@ Notes:
 - [ ] **Audit form**: it only shows "Sent" and does not send anything yet. Connect it to a form backend or email tool.
 - [ ] **Social and legal links** in the footer, and "Your City" in the legal line.
 - [ ] **Search engines**: remove the `<meta name="robots" content="noindex, nofollow">` line once the content is real. Until then, Google won't index the page or its SEO copy. For the blog, set `INDEXABLE = true` in `blog/build.mjs` and rebuild.
-- [ ] **Own domain**: when the site moves off `pv00039.github.io/studio-site`, change `SITE_URL` in `blog/build.mjs` and rebuild, so the sitemap, feed and article addresses point to the new domain. `robots.txt` only works at the root of a domain, so it starts working then. Add the domain to Google Search Console and submit `sitemap.xml`.
+- [x] **Own domain**: vibio-tech.com (registered at Hostinger). `SITE_URL` in `blog/build.mjs`, `robots.txt` and the legal pages' canonical links use it.
 - [ ] **First article**: `blog/posts/how-much-does-a-small-business-website-cost.md` quotes your three plans and the "reply within 24 hours" promise. Update it if the plans change.
 
-**Privacy** (`privacy/`), **Terms** (`terms/`) and **Cookies** (`cookies/`) are hand-written pages styled like the blog (they reuse `blog/tokens.css` and `blog/blog.css`). They are drafts: every amber `<mark class="todo">` is a detail still to fill in (legal name, address, contact email, governing law…), and all three should be checked by a lawyer before launch. Update the Cookies page whenever a tool that stores data (analytics, a booking calendar) is added.
+**Privacy** (`privacy/`), **Terms** (`terms/`) and **Cookies** (`cookies/`) are hand-written pages styled like the blog (they reuse `blog/tokens.css` and `blog/blog.css`). They are written for California, US: Paul V. trading as Vibio Tech, contact by email. When a tool is added (analytics, a form service, a payment provider), update the matching page and its "Last updated" date. They are plain-English pages, not legal advice; a lawyer can check them.
